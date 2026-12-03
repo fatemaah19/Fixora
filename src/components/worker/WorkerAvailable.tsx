@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Clo
 import type { LucideIcon } from 'lucide-react';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Logo } from '@/components/Logo';
+import { RequestPhotos } from './RequestPhotos';
 import { useT } from '@/contexts/LanguageProvider';
 import { readAvailableWorkerRequests, resolveWorkerRequest, type WorkerAvailableJob, type WorkerTrade } from '@/lib/workerData';
 import { localizedText } from '@/lib/localization';
@@ -122,7 +123,7 @@ export function WorkerAvailable() {
           return <article key={request.id} className="overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.035]">
             <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:p-5">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-cyan/15 bg-cyan/[0.08] text-cyan"><Icon size={21} /></span>
-              <div className="min-w-0 flex-1"><div className="mb-1 flex flex-wrap items-center gap-2"><span className="text-[10px] font-bold tracking-wide text-cyan">#{request.id}</span><span className="rounded-full bg-cyan/10 px-2.5 py-1 text-[9px] font-semibold text-cyan">{selectedTradeName(request.trade)}</span><span className="rounded-full bg-orange/10 px-2.5 py-1 text-[9px] font-semibold text-orange">{request.sourceRequestId ? copy.appointmentPending : request.appointmentTime.startsWith('Tomorrow · ') ? copy.tomorrow : copy.sameDay}</span></div><h2 className="text-sm font-bold leading-6 sm:text-base">{title}</h2><p className="mt-1 text-[11px] leading-5 text-white/45">{description}</p></div>
+              <div className="min-w-0 flex-1"><div className="mb-1 flex flex-wrap items-center gap-2"><span className="text-[10px] font-bold tracking-wide text-cyan">#{request.id}</span><span className="rounded-full bg-cyan/10 px-2.5 py-1 text-[9px] font-semibold text-cyan">{selectedTradeName(request.trade)}</span><span className="rounded-full bg-orange/10 px-2.5 py-1 text-[9px] font-semibold text-orange">{request.sourceRequestId ? copy.appointmentPending : request.appointmentTime.startsWith('Tomorrow · ') ? copy.tomorrow : copy.sameDay}</span></div><h2 className="text-sm font-bold leading-6 sm:text-base">{title}</h2><p className="mt-1 text-[11px] leading-5 text-white/45">{description}</p>{request.sourceRequestId && <RequestPhotos requestId={request.sourceRequestId} /> }</div>
               <div className="shrink-0 rounded-xl bg-emerald-300/[0.07] px-4 py-3 sm:min-w-36"><span className="block text-[9px] text-white/40">{copy.offer}</span><strong className="mt-1 block text-sm text-emerald-200">{request.sourceRequestId ? copy.quotePending : request.price}</strong></div>
             </div>
             <div className="grid grid-cols-2 gap-3 border-t border-white/[0.06] bg-[#101426]/40 px-4 py-3 text-[10px] sm:grid-cols-4 sm:px-5">
