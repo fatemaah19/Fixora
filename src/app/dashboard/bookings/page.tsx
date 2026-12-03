@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useT } from '@/contexts/LanguageProvider';
 import { getBookings } from '@/lib/api';
-import { readLocalServiceRequests } from '@/lib/serviceRequestData';
+import { LOCAL_SERVICE_REQUESTS_KEY, readLocalServiceRequests } from '@/lib/serviceRequestData';
+import { WORKER_JOBS_STORAGE_KEY } from '@/lib/workerData';
+import type { WorkerJobStatus } from '@/lib/workerData';
 import { readLocalBookingReviews, saveLocalBookingReview } from '@/lib/bookingReviewData';
 import type { LocalBookingReview } from '@/lib/bookingReviewData';
 import { trades, workers } from '@/lib/mockData';
@@ -12,10 +14,39 @@ import { localizedText } from '@/lib/localization';
 import type { ServiceRequest } from '@/lib/types';
 import { CalendarDays, Clock, Star, X } from 'lucide-react';
 
+const progressLabels = {
+  accepted: { en: 'Accepted', ur: 'قبول شدہ' },
+  on_the_way: { en: 'On the way', ur: 'راستے میں' },
+  in_progress: { en: 'In progress', ur: 'کام جاری' },
+};
+
+type ActiveProgress = keyof typeof progressLabels;
+
+function readBookingProgress() {
+  const progress = new Map<string, ActiveProgress>();
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(WORKER_JOBS_STORAGE_KEY) || '[]');
+    if (!Array.isArray(stored)) return progress;
+    for (const job of stored) {
+      const status: WorkerJobStatus | undefined = job?.status;
+      if (
+        typeof job?.sourceRequestId === 'string'
+        && (status === 'accepted' || status === 'on_the_way' || status === 'in_progress')
+      ) {
+        progress.set(job.sourceRequestId, status);
+      }
+    }
+  } catch {
+    return progress;
+  }
+  return progress;
+}
+
 export default function BookingsPage() {
   const { language } = useT();
   const ur = language === 'ur';
   const [list, setList] = useState<ServiceRequest[]>([]);
+  const [progress, setProgress] = useState(new Map<string, ActiveProgress>());
   const [reviews, setReviews] = useState<LocalBookingReview[]>([]);
   const [filter, setFilter] = useState('all');
   const [reviewing, setReviewing] = useState<ServiceRequest | null>(null);
@@ -24,12 +55,36 @@ export default function BookingsPage() {
   const [notice, setNotice] = useState('');
 
   useEffect(() => {
-    getBookings('c1').then((base) => {
+    let active = true;
+    let base: ServiceRequest[] = [];
+
+    function refreshBookings() {
       const localRequests = readLocalServiceRequests();
       const localIds = new Set(localRequests.map((request) => request.id));
       setList([...localRequests, ...base.filter((request) => !localIds.has(request.id))]);
+      setProgress(readBookingProgress());
+    }
+
+    function onStorage(event: StorageEvent) {
+      if (event.storageArea === localStorage && (
+        event.key === LOCAL_SERVICE_REQUESTS_KEY || event.key === WORKER_JOBS_STORAGE_KEY || event.key === null
+      )) {
+        refreshBookings();
+      }
+    }
+
+    window.addEventListener('storage', onStorage);
+    void getBookings('c1').then((bookings) => {
+      if (!active) return;
+      base = bookings;
+      refreshBookings();
     });
     setReviews(readLocalBookingReviews('c1'));
+
+    return () => {
+      active = false;
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
 
   const statusLabel = (status: string) => ur
@@ -70,11 +125,12 @@ export default function BookingsPage() {
     {notice && <p className="fx-review-notice" role="status">{notice}</p>}
     <div className="fx-booking-filters">{['all', 'requested', 'booked', 'completed', 'cancelled'].map((status) => <button key={status} className={filter === status ? 'active' : ''} onClick={() => setFilter(status)}>{filterLabel(status)}</button>)}</div>
     <div className="fx-bookings-list">{filtered.map((booking) => {
+      const workerProgress = booking.status === 'booked' ? progress.get(booking.id) : undefined;
       const selectedWorker = workers.find((worker) => worker.id === booking.workerId);
       const review = reviews.find((item) => item.bookingId === booking.id);
       return <article className="fx-booking-detail" key={booking.id}>
         <div className="fx-booking-detail-icon"><CalendarDays size={20} /></div>
-        <div className="fx-booking-detail-main"><div className="fx-booking-detail-title"><h3>{ur ? trades.find((trade) => trade.id === booking.tradeId)?.labelUr : trades.find((trade) => trade.id === booking.tradeId)?.label}</h3><span className={'fx-status ' + booking.status}>{statusLabel(booking.status)}</span></div>
+        <div className="fx-booking-detail-main"><div className="fx-booking-detail-title"><h3>{ur ? trades.find((trade) => trade.id === booking.tradeId)?.labelUr : trades.find((trade) => trade.id === booking.tradeId)?.label}</h3><span aria-live="polite" className={'fx-status ' + booking.status}>{workerProgress ? progressLabels[workerProgress][language] : statusLabel(booking.status)}</span></div>
           <p>{localizedText(language, booking.description, booking.descriptionEn, 'Request details were submitted in Urdu.')}</p>
           <div className="fx-booking-detail-meta"><span><Clock size={14} />{booking.createdAt}</span><span>#{booking.id.toUpperCase()}</span><span>{booking.area}</span>{booking.workerId && <span>{ur ? 'کاریگر' : 'Professional'}: {selectedWorker ? localizedText(language, selectedWorker.name, selectedWorker.nameEn, 'Professional') : booking.workerId}</span>}</div>
           {review && <div className="fx-customer-review">
