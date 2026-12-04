@@ -10,7 +10,14 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { useT } from '@/contexts/LanguageProvider';
 import { useAuth } from '@/contexts/AuthProvider';
 import { trades } from '@/lib/mockData';
+import { AccountSignupForm } from '@/components/AccountSignupForm';
+import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
+
 export default function WorkerSignupPage() {
+  return supabaseAuthEnabled ? <AccountSignupForm worker /> : <DemoWorkerSignupPage />;
+}
+
+function DemoWorkerSignupPage() {
   const {t,language}=useT();const {register}=useAuth();const fileRef=useRef<HTMLInputElement>(null);
   const [name,setName]=useState('');const [phone,setPhone]=useState('');const [password,setPassword]=useState('');const [workerId,setWorkerId]=useState('');const [trade,setTrade]=useState('');const [experience,setExperience]=useState('');const [whatsapp,setWhatsapp]=useState('');const [photo,setPhoto]=useState('');const [error,setError]=useState('');const [submitted,setSubmitted]=useState(false);
   function choosePhoto(e:ChangeEvent<HTMLInputElement>){const file=e.target.files?.[0];if(file){if(!file.type.startsWith('image/'))return;setPhoto(URL.createObjectURL(file));}}

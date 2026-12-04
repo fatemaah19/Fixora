@@ -9,6 +9,9 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Logo } from '@/components/Logo';
+import { useAuth } from '@/contexts/AuthProvider';
+import { advanceCloudBooking, readCloudWorkerJobs } from '@/lib/cloudBookings';
+import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
 import { RequestPhotos } from './RequestPhotos';
 import { useT } from '@/contexts/LanguageProvider';
 import { mockWorkerJobs, WORKER_JOBS_STORAGE_KEY, type WorkerJob, type WorkerTrade as Trade, type WorkerJobStatus as JobStatus } from '@/lib/workerData';
@@ -58,8 +61,18 @@ export function WorkerJobs() {
   const [jobs, setJobs] = useState<WorkerJob[] | null>(null);
   const [filter, setFilter] = useState<JobFilter>('all');
   const [notice, setNotice] = useState('');
+  const [error, setError] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const workerId = useAuth().session?.userId;
 
   useEffect(() => {
+    if (supabaseAuthEnabled) {
+      if (!workerId) return;
+      let active = true;
+      void readCloudWorkerJobs(workerId).then((result) => { if (active) setJobs(result); })
+        .catch(() => { if (active) { setJobs([]); setError(true); } });
+      return () => { active = false; };
+    }
     try {
       const saved = localStorage.getItem(WORKER_JOBS_STORAGE_KEY);
       const parsed = saved ? JSON.parse(saved) as WorkerJob[] : null;
@@ -67,7 +80,7 @@ export function WorkerJobs() {
     } catch {
       setJobs(mockWorkerJobs);
     }
-  }, []);
+  }, [workerId]);
 
   const visibleJobs = useMemo(() => {
     if (!jobs) return [];
@@ -76,19 +89,30 @@ export function WorkerJobs() {
     return jobs;
   }, [filter, jobs]);
 
-  function advanceJob(id: string) {
-    if (!jobs) return;
+  async function advanceJob(id: string) {
+    if (!jobs || saving) return;
     const currentJob = jobs.find((job) => job.id === id);
-    if (!currentJob) return;
+    if (!currentJob || currentJob.status === 'completed') return;
     const currentStep = order.indexOf(currentJob.status);
     const nextStatus = order[Math.min(currentStep + 1, order.length - 1)];
-    if (currentJob.sourceRequestId && nextStatus === 'completed') {
+    if (supabaseAuthEnabled) {
+      setError(false);
+      setSaving(true);
+      try {
+        await advanceCloudBooking(id, currentJob.status === 'accepted' ? 'booked' : currentJob.status);
+      } catch {
+        setError(true);
+        return;
+      } finally {
+        setSaving(false);
+      }
+    } else if (currentJob.sourceRequestId && nextStatus === 'completed') {
       updateLocalServiceRequest(currentJob.sourceRequestId, { status: 'completed' });
     }
     setJobs((current) => {
       if (!current) return current;
       const updated = current.map((job) => job.id === id ? { ...job, status: nextStatus } : job);
-      localStorage.setItem(WORKER_JOBS_STORAGE_KEY, JSON.stringify(updated));
+      if (!supabaseAuthEnabled) localStorage.setItem(WORKER_JOBS_STORAGE_KEY, JSON.stringify(updated));
       return updated;
     });
     setNotice(copy.updated);
@@ -121,6 +145,7 @@ export function WorkerJobs() {
         </button>)}
       </div>
 
+      {error && <p role="alert" className="mb-4 text-sm text-red-300">{language === 'ur' ? 'کام اپ ڈیٹ نہیں ہو سکا۔ صفحہ دوبارہ لوڈ کریں۔' : 'Could not load or update jobs. Refresh to try again.'}</p>}
       {notice && <p role="status" className="mb-4 flex items-center gap-2 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.07] px-4 py-3 text-xs text-emerald-200"><Check size={15} />{notice}</p>}
       {jobs === null ? <div className="grid gap-4" aria-label={language === 'ur' ? 'کام لوڈ ہو رہے ہیں' : 'Loading jobs'}><div className="h-48 animate-pulse rounded-2xl bg-white/[0.04]" /><div className="h-48 animate-pulse rounded-2xl bg-white/[0.04]" /></div> : visibleJobs.length === 0 ? <div className="grid min-h-52 place-items-center rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-6 text-center text-sm text-white/45"><p><CheckCircle2 size={28} className="mx-auto mb-3 text-emerald-300" />{copy.empty}</p></div> : <div className="grid gap-4">
         {visibleJobs.map((job) => {
@@ -140,7 +165,7 @@ export function WorkerJobs() {
               <ol aria-label={language === 'ur' ? 'کام کی پیش رفت' : 'Job progress'} className="mb-4 grid grid-cols-4 gap-1">
                 {order.map((step, index) => <li key={step} className="min-w-0 text-center"><span className={`mx-auto mb-2 grid h-7 w-7 place-items-center rounded-full border text-[10px] ${index <= currentStep ? 'border-cyan/40 bg-cyan/10 text-cyan' : 'border-white/10 bg-white/[0.03] text-white/30'}`}>{index < currentStep ? <Check size={13} /> : index + 1}</span><span className={`block truncate text-[8px] leading-4 sm:text-[10px] ${index <= currentStep ? 'text-white/70' : 'text-white/30'}`}>{copy.steps[index]}</span></li>)}
               </ol>
-              {job.status !== 'completed' && <button type="button" onClick={() => advanceJob(job.id)} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue to-cyan px-4 text-xs font-bold text-white shadow-lg shadow-blue/10 transition hover:brightness-110 sm:w-auto sm:min-w-48"><Navigation size={15} />{copy.next[job.status]}<ArrowUpRight size={14} /></button>}
+              {job.status !== 'completed' && <button type="button" disabled={saving} onClick={() => advanceJob(job.id)} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue to-cyan px-4 text-xs font-bold text-white shadow-lg shadow-blue/10 transition hover:brightness-110 sm:w-auto sm:min-w-48"><Navigation size={15} />{copy.next[job.status]}<ArrowUpRight size={14} /></button>}
               {job.status === 'completed' && <div className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-emerald-200"><CheckCircle2 size={16} />{copy.completedStatus}</div>}
             </div>
           </article>;

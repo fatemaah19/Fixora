@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useT } from '@/contexts/LanguageProvider';
+import { downloadCloudBookingPhotos } from '@/lib/cloudBookings';
+import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
 import { readLocalServiceRequests } from '@/lib/serviceRequestData';
 
 export function RequestPhotos({ requestId }: { requestId: string }) {
@@ -10,6 +12,20 @@ export function RequestPhotos({ requestId }: { requestId: string }) {
   const [photos, setPhotos] = useState<string[]>([]);
 
   useEffect(() => {
+    if (supabaseAuthEnabled) {
+      let active = true;
+      let urls: string[] = [];
+      setPhotos([]);
+      void downloadCloudBookingPhotos(requestId).then((images) => {
+        if (!active) return;
+        urls = images.map((image) => URL.createObjectURL(image));
+        setPhotos(urls);
+      }).catch(() => { if (active) setPhotos([]); });
+      return () => {
+        active = false;
+        urls.forEach((url) => URL.revokeObjectURL(url));
+      };
+    }
     const saved = readLocalServiceRequests().find((request) => request.id === requestId)?.photos;
     setPhotos(Array.isArray(saved)
       ? saved.filter((photo) => typeof photo === 'string' && photo.startsWith('data:image/jpeg;base64,'))

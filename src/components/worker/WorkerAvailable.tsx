@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Clo
 import type { LucideIcon } from 'lucide-react';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Logo } from '@/components/Logo';
+import { advanceCloudBooking, readCloudWorkerRequests } from '@/lib/cloudBookings';
+import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
 import { RequestPhotos } from './RequestPhotos';
 import { useT } from '@/contexts/LanguageProvider';
 import { readAvailableWorkerRequests, resolveWorkerRequest, type WorkerAvailableJob, type WorkerTrade } from '@/lib/workerData';
@@ -69,9 +71,18 @@ export function WorkerAvailable() {
   const [filter, setFilter] = useState<TradeFilter>('all');
   const [query, setQuery] = useState('');
   const [notice, setNotice] = useState('');
+  const [error, setError] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    setRequests(readAvailableWorkerRequests());
+    if (!supabaseAuthEnabled) {
+      setRequests(readAvailableWorkerRequests());
+      return;
+    }
+    let active = true;
+    void readCloudWorkerRequests().then((result) => { if (active) setRequests(result); })
+      .catch(() => { if (active) { setRequests([]); setError(true); } });
+    return () => { active = false; };
   }, []);
 
   const visible = useMemo(() => {
@@ -82,13 +93,27 @@ export function WorkerAvailable() {
       const localizedDescription = language === 'ur' ? copy.descriptions[request.description as keyof typeof copy.descriptions] : request.description;
       const localizedArea = language === 'ur' ? copy.areas[request.area as keyof typeof copy.areas] : request.area;
       const localizedCustomer = language === 'ur' ? copy.customers[request.customer as keyof typeof copy.customers] : request.customer;
-      const matchesQuery = !normalizedQuery || [request.title, request.description, request.area, request.customer, localizedTitle, localizedDescription, localizedArea, localizedCustomer].some((value) => value.toLowerCase().includes(normalizedQuery));
+      const matchesQuery = !normalizedQuery || [request.title, request.description, request.area, request.customer, localizedTitle, localizedDescription, localizedArea, localizedCustomer].some((value) => value?.toLowerCase().includes(normalizedQuery));
       return matchesTrade && matchesQuery;
     });
   }, [copy, filter, language, query, requests]);
 
-  function resolveRequest(request: WorkerAvailableJob, decision: 'accepted' | 'declined') {
-    resolveWorkerRequest(request, decision);
+  async function resolveRequest(request: WorkerAvailableJob, decision: 'accepted' | 'declined') {
+    if (saving) return;
+    setError(false);
+    setSaving(true);
+    try {
+      if (supabaseAuthEnabled) {
+        await advanceCloudBooking(request.id, 'requested');
+      } else {
+        resolveWorkerRequest(request, decision);
+      }
+    } catch {
+      setError(true);
+      return;
+    } finally {
+      setSaving(false);
+    }
     setRequests((current) => current?.filter((item) => item.id !== request.id) ?? []);
     setNotice(decision === 'accepted' ? copy.accepted : copy.declined);
     window.setTimeout(() => setNotice(''), 2800);
@@ -110,6 +135,7 @@ export function WorkerAvailable() {
       <label className="mb-4 flex min-h-12 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 text-white/40"><Search size={17} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} className="w-full bg-transparent text-xs text-white outline-none placeholder:text-white/35" /></label>
       <div className="mb-5 flex gap-2 overflow-x-auto pb-1">{(['all', ...trades] as TradeFilter[]).map((value) => <button key={value} type="button" onClick={() => setFilter(value)} aria-pressed={filter === value} className={`min-h-10 shrink-0 rounded-xl border px-3 text-[10px] font-semibold transition ${filter === value ? 'border-cyan/30 bg-cyan/10 text-cyan' : 'border-white/[0.07] bg-white/[0.025] text-white/45 hover:border-white/20 hover:text-white'}`}>{value === 'all' ? copy.all : selectedTradeName(value)}</button>)}</div>
 
+      {error && <p role="alert" className="mb-4 text-sm text-red-300">{language === 'ur' ? 'درخواست اپ ڈیٹ نہیں ہو سکی۔ صفحہ دوبارہ لوڈ کریں۔' : 'Could not load or update requests. Refresh to try again.'}</p>}
       {notice && <p role="status" className="mb-4 flex items-center gap-2 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.07] px-4 py-3 text-xs text-emerald-200"><BadgeCheck size={15} />{notice}</p>}
       {requests === null ? <div className="grid gap-4" aria-label={language === 'ur' ? 'درخواستیں لوڈ ہو رہی ہیں' : 'Loading requests'}><div className="h-48 animate-pulse rounded-2xl bg-white/[0.04]" /><div className="h-48 animate-pulse rounded-2xl bg-white/[0.04]" /></div> : visible.length === 0 ? <div className="grid min-h-56 place-items-center rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-6 text-center text-sm text-white/45"><p><BriefcaseBusiness size={28} className="mx-auto mb-3 text-cyan" />{requests.length === 0 ? copy.resolved : copy.empty}</p></div> : <div className="grid gap-4">
         {visible.map((request) => {
@@ -123,7 +149,7 @@ export function WorkerAvailable() {
           return <article key={request.id} className="overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.035]">
             <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:p-5">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-cyan/15 bg-cyan/[0.08] text-cyan"><Icon size={21} /></span>
-              <div className="min-w-0 flex-1"><div className="mb-1 flex flex-wrap items-center gap-2"><span className="text-[10px] font-bold tracking-wide text-cyan">#{request.id}</span><span className="rounded-full bg-cyan/10 px-2.5 py-1 text-[9px] font-semibold text-cyan">{selectedTradeName(request.trade)}</span><span className="rounded-full bg-orange/10 px-2.5 py-1 text-[9px] font-semibold text-orange">{request.sourceRequestId ? copy.appointmentPending : request.appointmentTime.startsWith('Tomorrow · ') ? copy.tomorrow : copy.sameDay}</span></div><h2 className="text-sm font-bold leading-6 sm:text-base">{title}</h2><p className="mt-1 text-[11px] leading-5 text-white/45">{description}</p>{request.sourceRequestId && <RequestPhotos requestId={request.sourceRequestId} /> }</div>
+              <div className="min-w-0 flex-1"><div className="mb-1 flex flex-wrap items-center gap-2"><span className="text-[10px] font-bold tracking-wide text-cyan">#{request.id}</span><span className="rounded-full bg-cyan/10 px-2.5 py-1 text-[9px] font-semibold text-cyan">{selectedTradeName(request.trade)}</span><span className="rounded-full bg-orange/10 px-2.5 py-1 text-[9px] font-semibold text-orange">{request.sourceRequestId ? copy.appointmentPending : request.appointmentTime.startsWith('Tomorrow · ') ? copy.tomorrow : copy.sameDay}</span></div><h2 className="text-sm font-bold leading-6 sm:text-base">{title}</h2><p className="mt-1 text-[11px] leading-5 text-white/45">{description}</p>{!supabaseAuthEnabled && request.sourceRequestId && <RequestPhotos requestId={request.sourceRequestId} /> }</div>
               <div className="shrink-0 rounded-xl bg-emerald-300/[0.07] px-4 py-3 sm:min-w-36"><span className="block text-[9px] text-white/40">{copy.offer}</span><strong className="mt-1 block text-sm text-emerald-200">{request.sourceRequestId ? copy.quotePending : request.price}</strong></div>
             </div>
             <div className="grid grid-cols-2 gap-3 border-t border-white/[0.06] bg-[#101426]/40 px-4 py-3 text-[10px] sm:grid-cols-4 sm:px-5">
@@ -133,8 +159,8 @@ export function WorkerAvailable() {
               <span className="col-span-2 text-white/30 sm:col-span-1">{postedTime}</span>
             </div>
             <div className="flex flex-col-reverse gap-2 border-t border-white/[0.06] p-3 sm:flex-row sm:items-center sm:justify-end sm:p-4">
-              <button type="button" onClick={() => resolveRequest(request, 'declined')} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-4 text-[10px] font-semibold text-white/45 transition hover:bg-white/[0.05] hover:text-white"><X size={13} />{copy.decline}</button>
-              <button type="button" onClick={() => resolveRequest(request, 'accepted')} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue to-cyan px-4 text-[10px] font-bold text-white shadow-lg shadow-blue/10 transition hover:brightness-110">{copy.accept}<ArrowUpRight size={13} /></button>
+              {!supabaseAuthEnabled && <button type="button" onClick={() => resolveRequest(request, 'declined')} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-4 text-[10px] font-semibold text-white/45 transition hover:bg-white/[0.05] hover:text-white"><X size={13} />{copy.decline}</button>}
+              <button type="button" disabled={saving} onClick={() => resolveRequest(request, 'accepted')} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue to-cyan px-4 text-[10px] font-bold text-white shadow-lg shadow-blue/10 transition hover:brightness-110">{copy.accept}<ArrowUpRight size={13} /></button>
             </div>
           </article>;
         })}
