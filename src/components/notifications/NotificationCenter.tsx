@@ -25,7 +25,15 @@ export function NotificationCenter({ role }: { role: NotificationRole }) {
   const [items, setItems] = useState<LocalNotification[]>([]);
   const [ready, setReady] = useState(false);
   const [filter, setFilter] = useState<'all' | 'unread'>('all');
-  useEffect(() => { setItems(readNotifications(role)); setReady(true); }, [role]);
+  useEffect(() => {
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      setItems(readNotifications(role));
+      setReady(true);
+    });
+    return () => { active = false; };
+  }, [role]);
   const unread = items.filter((item) => !item.isRead).length;
   const shown = useMemo(() => filter === 'unread' ? items.filter((item) => !item.isRead) : items, [filter, items]);
   const copy = urdu

@@ -19,7 +19,7 @@ const nav = [
   { href: '/dashboard/notifications', key: 'notifications', icon: Bell },
 ];
 export function DashboardShell({ children }: { children: React.ReactNode }) {
-  const path = usePathname(); const router = useRouter(); const { logout } = useAuth(); const { language, t } = useT(); const [open, setOpen] = useState(false); const [unreadCount, setUnreadCount] = useState(0);
+  const path = usePathname(); const router = useRouter(); const { logout } = useAuth(); const { language } = useT(); const [open, setOpen] = useState(false); const [unreadCount, setUnreadCount] = useState(0);
   useEffect(() => { const sync = () => setUnreadCount(unreadNotificationCount('user')); sync(); window.addEventListener('fixora:notifications-updated', sync); return () => window.removeEventListener('fixora:notifications-updated', sync); }, []);
   const ur: Record<string,string> = { home:'ڈیش بورڈ', request:'سروس کی درخواست', workers:'کاریگر تلاش کریں', bookings:'میری بکنگ', passport:'ہوم پاسپورٹ', support:'مدد اور شکایت', notifications:'اطلاعات' };
   const en: Record<string,string> = { home:'Dashboard', request:'Request a service', workers:'Find professionals', bookings:'My bookings', passport:'Home Passport', support:'Help & support', notifications:'Notifications' };

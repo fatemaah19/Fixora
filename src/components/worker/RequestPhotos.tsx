@@ -9,27 +9,37 @@ import { readLocalServiceRequests } from '@/lib/serviceRequestData';
 
 export function RequestPhotos({ requestId }: { requestId: string }) {
   const { language } = useT();
-  const [photos, setPhotos] = useState<string[]>([]);
+  const [loaded, setLoaded] = useState<{ requestId: string; photos: string[] }>();
+  const photos = loaded?.requestId === requestId ? loaded.photos : [];
 
   useEffect(() => {
-    if (supabaseAuthEnabled) {
-      let active = true;
-      let urls: string[] = [];
-      setPhotos([]);
-      void downloadCloudBookingPhotos(requestId).then((images) => {
-        if (!active) return;
-        urls = images.map((image) => URL.createObjectURL(image));
-        setPhotos(urls);
-      }).catch(() => { if (active) setPhotos([]); });
-      return () => {
-        active = false;
-        urls.forEach((url) => URL.revokeObjectURL(url));
-      };
-    }
-    const saved = readLocalServiceRequests().find((request) => request.id === requestId)?.photos;
-    setPhotos(Array.isArray(saved)
-      ? saved.filter((photo) => typeof photo === 'string' && photo.startsWith('data:image/jpeg;base64,'))
-      : []);
+    let active = true;
+    const urls: string[] = [];
+
+    const requestPhotos = supabaseAuthEnabled
+      ? downloadCloudBookingPhotos(requestId)
+      : Promise.resolve().then(() => {
+        const saved = readLocalServiceRequests().find(request => request.id === requestId)?.photos;
+        return Array.isArray(saved)
+          ? saved.filter(photo => typeof photo === 'string' && photo.startsWith('data:image/jpeg;base64,'))
+          : [];
+      });
+
+    void requestPhotos.then(images => {
+      if (!active) return;
+      const photos = images.map(image => {
+        if (typeof image === 'string') return image;
+        const url = URL.createObjectURL(image);
+        urls.push(url);
+        return url;
+      });
+      setLoaded({ requestId, photos });
+    }).catch(() => { if (active) setLoaded({ requestId, photos: [] }); });
+
+    return () => {
+      active = false;
+      urls.forEach(url => URL.revokeObjectURL(url));
+    };
   }, [requestId]);
 
   if (!photos.length) return null;

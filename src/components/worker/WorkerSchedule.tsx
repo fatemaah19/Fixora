@@ -68,13 +68,18 @@ export function WorkerSchedule() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      const parsed: unknown = stored ? JSON.parse(stored) : null;
-      setSchedule(isScheduleState(parsed) ? parsed : defaultSchedule);
-    } catch {
-      setSchedule(defaultSchedule);
-    }
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        const parsed: unknown = stored ? JSON.parse(stored) : null;
+        setSchedule(isScheduleState(parsed) ? parsed : defaultSchedule);
+      } catch {
+        setSchedule(defaultSchedule);
+      }
+    });
+    return () => { active = false; };
   }, []);
 
   const day = schedule?.[selectedDay];

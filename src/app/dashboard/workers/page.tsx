@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useT } from '@/contexts/LanguageProvider';
 import { getRankedWorkers } from '@/lib/api';
-import { readLocalServiceRequests, saveLocalServiceRequest } from '@/lib/serviceRequestData';
+import { saveLocalServiceRequest } from '@/lib/serviceRequestData';
 import { readLocalWorkerReviews } from '@/lib/bookingReviewData';
 import type { WorkerReview } from '@/lib/bookingReviewData';
-import { requests, trades } from '@/lib/mockData';
+import { trades } from '@/lib/mockData';
 import type { Worker, TradeId } from '@/lib/types';
 import { localizedText } from '@/lib/localization';
 import { Star, MapPin, BriefcaseBusiness, MessageCircle, CalendarCheck, Search, X } from 'lucide-react';
@@ -37,14 +37,14 @@ export default function WorkersPage() {
 
   useEffect(() => {
     let cancelled = false;
-    const savedReviews = readLocalWorkerReviews();
-    setReviews(savedReviews);
     const loadWorkers = trade === 'all'
       ? Promise.all(trades.map((item) => getRankedWorkers(item.id))).then((lists) => lists.flat())
       : getRankedWorkers(trade);
 
     loadWorkers.then((list) => {
       if (!cancelled) {
+        const savedReviews = readLocalWorkerReviews();
+        setReviews(savedReviews);
         setWorkers([...list].sort((a, b) => ratingSummary(b, savedReviews).score - ratingSummary(a, savedReviews).score));
       }
     });

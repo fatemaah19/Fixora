@@ -75,12 +75,11 @@ export function WorkerAvailable() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (!supabaseAuthEnabled) {
-      setRequests(readAvailableWorkerRequests());
-      return;
-    }
     let active = true;
-    void readCloudWorkerRequests().then((result) => { if (active) setRequests(result); })
+    const requests = supabaseAuthEnabled
+      ? readCloudWorkerRequests()
+      : Promise.resolve().then(readAvailableWorkerRequests);
+    void requests.then((result) => { if (active) setRequests(result); })
       .catch(() => { if (active) { setRequests([]); setError(true); } });
     return () => { active = false; };
   }, []);

@@ -115,8 +115,8 @@ export default function BookingsPage() {
       if (!active) return;
       base = bookings;
       refreshBookings();
+      setReviews(readLocalBookingReviews('c1'));
     });
-    setReviews(readLocalBookingReviews('c1'));
 
     return () => {
       active = false;

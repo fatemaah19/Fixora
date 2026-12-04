@@ -73,13 +73,18 @@ export function WorkerJobs() {
         .catch(() => { if (active) { setJobs([]); setError(true); } });
       return () => { active = false; };
     }
-    try {
-      const saved = localStorage.getItem(WORKER_JOBS_STORAGE_KEY);
-      const parsed = saved ? JSON.parse(saved) as WorkerJob[] : null;
-      setJobs(Array.isArray(parsed) ? parsed : mockWorkerJobs);
-    } catch {
-      setJobs(mockWorkerJobs);
-    }
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      try {
+        const saved = localStorage.getItem(WORKER_JOBS_STORAGE_KEY);
+        const parsed: unknown = saved ? JSON.parse(saved) : null;
+        setJobs(Array.isArray(parsed) ? parsed : mockWorkerJobs);
+      } catch {
+        setJobs(mockWorkerJobs);
+      }
+    });
+    return () => { active = false; };
   }, [workerId]);
 
   const visibleJobs = useMemo(() => {
