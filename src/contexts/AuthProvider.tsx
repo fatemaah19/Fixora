@@ -23,7 +23,7 @@ function cloudSession(user: User): NonNullable<Session> {
   const trade: unknown = user.app_metadata.fixora_trade;
   const approvedTrade = trade === 'electrician' || trade === 'ac' || trade === 'plumber' || trade === 'carpenter'
     ? trade : undefined;
-  const role = approvedTrade ? 'worker' : 'user';
+  const role = user.app_metadata.fixora_role === 'admin' ? 'admin' : approvedTrade ? 'worker' : 'user';
   const fullName: unknown = user.user_metadata.full_name;
   const displayName = typeof fullName === 'string' ? fullName.trim() : undefined;
   const requestedTrade: unknown = user.user_metadata.requested_trade;

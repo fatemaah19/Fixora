@@ -12,7 +12,7 @@ import { LanguageToggle } from '@/components/LanguageToggle';
 import { Logo } from '@/components/Logo';
 import { useAuth } from '@/contexts/AuthProvider';
 import { useT } from '@/contexts/LanguageProvider';
-import { advanceCloudBooking, readCloudWorkerJobs, readCloudWorkerRequests } from '@/lib/cloudBookings';
+import { advanceCloudBooking, readCloudWorkerRating, readCloudWorkerJobs, readCloudWorkerRequests } from '@/lib/cloudBookings';
 import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
 import { readAvailableWorkerRequests, resolveWorkerRequest, type WorkerAvailableJob, type WorkerJob, type WorkerTrade as Trade } from '@/lib/workerData';
 import { localizedText } from '@/lib/localization';
@@ -75,6 +75,18 @@ export function WorkerDashboard() {
   const [cloud, setCloud] = useState<{ workerId: string; requests: WorkerAvailableJob[]; jobs: WorkerJob[]; error?: true }>();
   const [saving, setSaving] = useState(false);
   const workerId = session?.userId;
+  const [rating, setRating] = useState<{ workerId: string; average: number | null; count: number }>();
+  const currentRating = rating?.workerId === workerId ? rating : undefined;
+
+  useEffect(() => {
+    if (!supabaseAuthEnabled || !workerId) return;
+    let active = true;
+    void readCloudWorkerRating()
+      .then((result) => { if (active) setRating({ workerId, ...result }); })
+      .catch(() => { if (active) setRating(undefined); });
+    return () => { active = false; };
+  }, [workerId]);
+
   const currentCloud = cloud?.workerId === workerId ? cloud : undefined;
   const cloudJobs = currentCloud?.jobs;
   const pendingRequests = supabaseAuthEnabled ? currentCloud?.requests.slice(0, 2) ?? [] : demoRequests;
@@ -208,7 +220,7 @@ export function WorkerDashboard() {
         {[
           { label: supabaseAuthEnabled ? copy.jobs : copy.todayJobs, value: supabaseAuthEnabled ? (cloudJobs ? String(cloudJobs.filter(job => job.status !== 'completed').length) : '—') : '3', note: supabaseAuthEnabled ? '' : language === 'ur' ? 'آج شیڈول ہیں' : 'scheduled today', icon: BriefcaseBusiness, tone: 'text-cyan bg-cyan/10' },
           { label: supabaseAuthEnabled ? copy.completed : copy.weekJobs, value: supabaseAuthEnabled ? (cloudJobs ? String(cloudJobs.filter(job => job.status === 'completed').length) : '—') : '18', note: supabaseAuthEnabled ? '' : language === 'ur' ? 'گزشتہ ہفتے سے 3 زیادہ' : '3 more than last week', icon: CheckCircle2, tone: 'text-emerald-300 bg-emerald-300/10' },
-          { label: copy.rating, value: supabaseAuthEnabled ? '—' : '4.9', note: supabaseAuthEnabled ? '' : language === 'ur' ? '128 صارفین کی رائے' : 'from 128 reviews', icon: Star, tone: 'text-amber-300 bg-amber-300/10' },
+          { label: copy.rating, value: supabaseAuthEnabled ? currentRating?.average?.toFixed(1) ?? '—' : '4.9', note: supabaseAuthEnabled ? (currentRating?.count ? (language === 'ur' ? `${currentRating.count} جائزے` : `${currentRating.count} ${currentRating.count === 1 ? 'review' : 'reviews'}`) : '') : language === 'ur' ? '128 صارفین کی رائے' : 'from 128 reviews', icon: Star, tone: 'text-amber-300 bg-amber-300/10' },
           { label: copy.requests, value: supabaseAuthEnabled ? String(currentCloud?.requests.length ?? '—') : String(pendingRequests.length), note: language === 'ur' ? 'آپ کے لیے دستیاب' : 'waiting for you', icon: Bell, tone: 'text-orange bg-orange/10' },
         ].map(({ label, value, note, icon: Icon, tone }) => <article key={label} className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-2"><span className="text-[11px] leading-5 text-white/55 sm:text-xs">{label}</span><span className={`grid h-9 w-9 place-items-center rounded-xl ${tone}`}><Icon size={17} /></span></div>

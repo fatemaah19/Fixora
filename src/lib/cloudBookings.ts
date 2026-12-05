@@ -175,3 +175,10 @@ export async function saveCloudBookingReview(review: LocalBookingReview): Promis
   if (error) throw error;
   return { ...review, createdAt: data.created_at.slice(0, 10) };
 }
+
+export async function readCloudWorkerRating() {
+  const { data, error } = await requireCloudClient().rpc('get_my_worker_rating')
+    .single<{ average_rating: number | null; review_count: number }>();
+  if (error) throw error;
+  return { average: data.average_rating, count: data.review_count };
+}
