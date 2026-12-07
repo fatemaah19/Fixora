@@ -8,6 +8,7 @@ import {
   Check, CheckCircle2, Clock3, Droplets, Hammer, MapPin, Menu, Snowflake,
   Star, TrendingUp, UserRound, Wrench, X, Zap, type LucideIcon,
 } from 'lucide-react';
+import { WorkerPaymentTotals } from '@/components/BookingPayment';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Logo } from '@/components/Logo';
 import { useAuth } from '@/contexts/AuthProvider';
@@ -37,7 +38,7 @@ const jobs: { id: string; trade: Trade; title: string; customer: string; area: s
 const ur = {
   title: 'ورکر ڈیش بورڈ', overview: 'آج کا خلاصہ', greeting: 'السلام علیکم، عثمان!', subtitle: 'آج آپ کے لیے یہ کام اور مواقع موجود ہیں۔', profileNav: 'پروفائل',
   online: 'آن لائن', offline: 'آف لائن', available: 'آپ نئے کام کی درخواستیں وصول کر رہے ہیں', unavailable: 'آپ کو فی الحال نئی درخواستیں نہیں ملیں گی',
-  todayJobs: 'آج کے کام', weekJobs: 'اس ہفتے مکمل', rating: 'آپ کی ریٹنگ', requests: 'نئی درخواستیں', schedule: 'آج کا شیڈول', scheduleNav: 'شیڈول', seeAll: 'تمام کام دیکھیں',
+  todayJobs: 'آج کے کام', weekJobs: 'اس ہفتے مکمل', rating: 'آپ کی ریٹنگ', requests: 'نئی درخواستیں', schedule: 'آج کا شیڈول', seeAll: 'تمام کام دیکھیں',
   pending: 'زیرِ انتظار درخواستیں', nearby: 'قریب کے نئے کام', viewRequests: 'تمام دیکھیں', earnings: 'آمدنی کا خلاصہ', today: 'آج', thisWeek: 'اس ہفتے', thisMonth: 'اس ماہ',
   performance: 'کارکردگی', completion: 'کام مکمل کرنے کی شرح', response: 'جواب دینے کی رفتار', satisfaction: 'صارفین کا اطمینان',
   inProgress: 'جاری ہے', upcoming: 'آنے والا', completed: 'مکمل', accept: 'قبول کریں', accepted: 'درخواست قبول ہو گئی', noRequests: 'فی الحال کوئی نئی درخواست نہیں',
@@ -52,7 +53,7 @@ const ur = {
 const en = {
   title: 'Worker dashboard', overview: 'TODAY AT A GLANCE', greeting: 'Good morning, Usman!', subtitle: 'Here’s what is lined up for you today.', profileNav: 'Profile',
   online: 'Online', offline: 'Offline', available: 'You’re receiving new job requests', unavailable: 'You won’t receive new requests right now',
-  todayJobs: 'Today’s jobs', weekJobs: 'Completed this week', rating: 'Your rating', requests: 'New requests', schedule: 'Today’s schedule', scheduleNav: 'Schedule', seeAll: 'View all jobs',
+  todayJobs: 'Today’s jobs', weekJobs: 'Completed this week', rating: 'Your rating', requests: 'New requests', schedule: 'Today’s schedule', seeAll: 'View all jobs',
   pending: 'Pending requests', nearby: 'New work nearby', viewRequests: 'View all', earnings: 'Earnings overview', today: 'Today', thisWeek: 'This week', thisMonth: 'This month',
   performance: 'Performance', completion: 'Job completion', response: 'Response time', satisfaction: 'Customer satisfaction',
   inProgress: 'In progress', upcoming: 'Upcoming', completed: 'Completed', accept: 'Accept job', accepted: 'Request accepted', noRequests: 'No new requests right now',
@@ -89,6 +90,7 @@ export function WorkerDashboard() {
 
   const currentCloud = cloud?.workerId === workerId ? cloud : undefined;
   const cloudJobs = currentCloud?.jobs;
+  const completedJobs = cloudJobs?.filter(job => job.status === 'completed').length;
   const pendingRequests = supabaseAuthEnabled ? currentCloud?.requests.slice(0, 2) ?? [] : demoRequests;
   const workerName = supabaseAuthEnabled ? session?.displayName : 'Usman';
   const greeting = supabaseAuthEnabled
@@ -163,7 +165,6 @@ export function WorkerDashboard() {
   const navItems = [
     { id: 'overview', label: copy.home, icon: CalendarDays },
     { id: 'today-jobs', label: copy.jobs, icon: BriefcaseBusiness },
-    { id: 'schedule', label: copy.scheduleNav, icon: CalendarDays },
     { id: 'pending-requests', label: copy.newRequests, icon: Bell },
     { id: 'earnings', label: copy.earningsNav, icon: Banknote },
     { id: 'profile', label: copy.profileNav, icon: UserRound },
@@ -191,7 +192,7 @@ export function WorkerDashboard() {
       </div>
       <nav aria-label="Worker dashboard" className={`${menuOpen ? 'block' : 'hidden'} border-t border-white/[0.06] px-4 py-3 md:block md:border-0 md:px-6 md:py-0 lg:px-10`}>
         <div className="mx-auto flex max-w-[1440px] gap-2 overflow-x-auto pb-1 md:gap-6">
-          {navItems.map(({ id, label, icon: Icon }) => <Link key={id} href={id === 'today-jobs' ? '/worker/jobs' : id === 'schedule' ? (supabaseAuthEnabled ? '#today-jobs' : '/worker/schedule') : id === 'pending-requests' ? '/worker/available' : id === 'earnings' ? (supabaseAuthEnabled ? '#earnings' : '/worker/earnings') : id === 'profile' ? '/worker/profile' : `#${id}`} onClick={() => setMenuOpen(false)} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-3 text-xs font-semibold text-white/55 transition hover:bg-white/[0.06] hover:text-white md:rounded-none md:px-1 md:pb-4 md:pt-1">
+          {navItems.map(({ id, label, icon: Icon }) => <Link key={id} href={id === 'today-jobs' ? '/worker/jobs' : id === 'pending-requests' ? '/worker/available' : id === 'earnings' ? '/worker/earnings' : id === 'profile' ? '/worker/profile' : `#${id}`} onClick={() => setMenuOpen(false)} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-3 text-xs font-semibold text-white/55 transition hover:bg-white/[0.06] hover:text-white md:rounded-none md:px-1 md:pb-4 md:pt-1">
             <Icon size={15} /><span>{label}</span>{id === 'pending-requests' && pendingRequests.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-orange px-1 text-[10px] font-bold text-[#101426]">{pendingRequests.length}</span>}
           </Link>)}
           <div className="ms-auto hidden md:block"><span className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 text-[11px] text-white/45">{copy.todayLabel} · Multan</span></div>
@@ -219,7 +220,7 @@ export function WorkerDashboard() {
       <section aria-label={copy.overview} className="mb-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {[
           { label: supabaseAuthEnabled ? copy.jobs : copy.todayJobs, value: supabaseAuthEnabled ? (cloudJobs ? String(cloudJobs.filter(job => job.status !== 'completed').length) : '—') : '3', note: supabaseAuthEnabled ? '' : language === 'ur' ? 'آج شیڈول ہیں' : 'scheduled today', icon: BriefcaseBusiness, tone: 'text-cyan bg-cyan/10' },
-          { label: supabaseAuthEnabled ? copy.completed : copy.weekJobs, value: supabaseAuthEnabled ? (cloudJobs ? String(cloudJobs.filter(job => job.status === 'completed').length) : '—') : '18', note: supabaseAuthEnabled ? '' : language === 'ur' ? 'گزشتہ ہفتے سے 3 زیادہ' : '3 more than last week', icon: CheckCircle2, tone: 'text-emerald-300 bg-emerald-300/10' },
+          { label: supabaseAuthEnabled ? copy.completed : copy.weekJobs, value: supabaseAuthEnabled ? (completedJobs ?? '—') : '18', note: supabaseAuthEnabled ? '' : language === 'ur' ? 'گزشتہ ہفتے سے 3 زیادہ' : '3 more than last week', icon: CheckCircle2, tone: 'text-emerald-300 bg-emerald-300/10' },
           { label: copy.rating, value: supabaseAuthEnabled ? currentRating?.average?.toFixed(1) ?? '—' : '4.9', note: supabaseAuthEnabled ? (currentRating?.count ? (language === 'ur' ? `${currentRating.count} جائزے` : `${currentRating.count} ${currentRating.count === 1 ? 'review' : 'reviews'}`) : '') : language === 'ur' ? '128 صارفین کی رائے' : 'from 128 reviews', icon: Star, tone: 'text-amber-300 bg-amber-300/10' },
           { label: copy.requests, value: supabaseAuthEnabled ? String(currentCloud?.requests.length ?? '—') : String(pendingRequests.length), note: language === 'ur' ? 'آپ کے لیے دستیاب' : 'waiting for you', icon: Bell, tone: 'text-orange bg-orange/10' },
         ].map(({ label, value, note, icon: Icon, tone }) => <article key={label} className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 sm:p-5">
@@ -265,8 +266,8 @@ export function WorkerDashboard() {
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <section id="earnings" className="scroll-mt-36 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 sm:p-6">
-          <div className="mb-5 flex items-start justify-between"><div><h2 className="text-base font-bold sm:text-lg">{copy.earnings}</h2><p className="mt-1 text-[11px] text-white/40">{language === 'ur' ? 'آپ کی محنت کا صلہ' : 'Keep track of your work'}</p></div><Link href={supabaseAuthEnabled ? "#earnings" : "/worker/earnings"} className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-300/10 text-emerald-200 transition hover:bg-emerald-300/20" aria-label={copy.earningsNav}><Banknote size={19} /></Link></div>
-          {supabaseAuthEnabled ? <p className="text-sm text-white/50">{noData}</p> : <>
+          <div className="mb-5 flex items-start justify-between"><div><h2 className="text-base font-bold sm:text-lg">{copy.earnings}</h2><p className="mt-1 text-[11px] text-white/40">{language === 'ur' ? 'آپ کی محنت کا صلہ' : 'Keep track of your work'}</p></div><Link href="/worker/earnings" className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-300/10 text-emerald-200 transition hover:bg-emerald-300/20" aria-label={copy.earningsNav}><Banknote size={19} /></Link></div>
+          {supabaseAuthEnabled ? <WorkerPaymentTotals /> : <>
           <div className="grid grid-cols-3 divide-x divide-white/[0.07] rounded-xl bg-[#101426]/70 py-4 [direction:ltr]">
             {[{ label: copy.today, value: 'PKR 4,500' }, { label: copy.thisWeek, value: 'PKR 28,750' }, { label: copy.thisMonth, value: 'PKR 86,200' }].map((item) => <div key={item.label} className="px-2 text-center [direction:rtl]"><span className="block text-[9px] text-white/40 sm:text-[10px]">{item.label}</span><strong className="mt-2 block text-xs font-bold text-white sm:text-sm">{item.value}</strong></div>)}
           </div>
@@ -277,8 +278,18 @@ export function WorkerDashboard() {
         </section>
 
         <section className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 sm:p-6">
-          <div className="mb-5 flex items-start justify-between"><div><h2 className="text-base font-bold sm:text-lg">{copy.performance}</h2><p className="mt-1 text-[11px] text-white/40">{language === 'ur' ? 'گزشتہ 30 دن' : 'Your last 30 days'}</p></div><span className="grid h-10 w-10 place-items-center rounded-xl bg-cyan/10 text-cyan"><TrendingUp size={18} /></span></div>
-          {supabaseAuthEnabled ? <p className="text-sm text-white/50">{noData}</p> : <>
+          <div className="mb-5 flex items-start justify-between"><div><h2 className="text-base font-bold sm:text-lg">{copy.performance}</h2><p className="mt-1 text-[11px] text-white/40">{supabaseAuthEnabled ? (language === 'ur' ? 'اب تک' : 'All time') : (language === 'ur' ? 'گزشتہ 30 دن' : 'Your last 30 days')}</p></div><span className="grid h-10 w-10 place-items-center rounded-xl bg-cyan/10 text-cyan"><TrendingUp size={18} /></span></div>
+          {supabaseAuthEnabled ? <dl className="grid grid-cols-2 gap-3">
+            <div className="rounded-xl bg-white/5 p-3">
+              <dt className="text-xs text-white/65">{copy.completed}</dt>
+              <dd className="mt-1 text-xl font-bold">{completedJobs ?? '—'}</dd>
+            </div>
+            <div className="rounded-xl bg-white/5 p-3">
+              <dt className="text-xs text-white/65">{copy.rating}</dt>
+              <dd className="mt-1 text-xl font-bold">{currentRating?.average?.toFixed(1) ?? '—'}{currentRating?.average != null && <span className="text-xs text-white/60"> / 5</span>}</dd>
+              {currentRating && <dd className="text-xs text-white/60">{currentRating.count} {language === 'ur' ? 'جائزے' : currentRating.count === 1 ? 'review' : 'reviews'}</dd>}
+            </div>
+          </dl> : <>
           <div className="mb-5 flex items-center gap-3 rounded-xl border border-amber-300/10 bg-amber-300/[0.04] p-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-amber-300/10 text-amber-300"><Star size={18} fill="currentColor" /></span><div><strong className="text-lg">4.9 <span className="text-sm text-amber-300">/ 5</span></strong><p className="text-[10px] text-white/40">{language === 'ur' ? '128 تصدیق شدہ جائزے' : '128 verified reviews'}</p></div><span className="ms-auto text-[10px] font-semibold text-emerald-200">+0.2</span></div>
           {[{ label: copy.completion, value: 96, icon: CheckCircle2 }, { label: copy.response, value: 88, icon: Clock3 }, { label: copy.satisfaction, value: 98, icon: Star }].map(({ label, value, icon: Icon }) => <div key={label} className="mb-4 last:mb-0"><div className="mb-2 flex items-center justify-between gap-2 text-[10px]"><span className="inline-flex items-center gap-2 text-white/55"><Icon size={13} className="text-cyan" />{label}</span><strong className="text-white/80">{value}%</strong></div><div className="h-1.5 overflow-hidden rounded-full bg-white/[0.08]"><div className="h-full rounded-full bg-gradient-to-r from-blue to-cyan" style={{ width: `${value}%` }} /></div></div>)}
           <p className="mt-5 flex items-center gap-2 text-[10px] text-white/40"><Clock3 size={13} />{language === 'ur' ? 'اوسط جواب: 8 منٹ' : 'Average response: 8 min'} <span className="text-emerald-200">{language === 'ur' ? '· بہترین' : '· Great'}</span></p>

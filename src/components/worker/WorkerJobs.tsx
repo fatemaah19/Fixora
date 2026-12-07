@@ -7,9 +7,11 @@ import {
   CheckCircle2, Clock3, Droplets, Hammer, MapPin, Navigation, Snowflake, Zap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { HeaderLogout } from '@/components/HeaderLogout';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Logo } from '@/components/Logo';
 import { useAuth } from '@/contexts/AuthProvider';
+import { BookingPayment } from '@/components/BookingPayment';
 import { advanceCloudBooking, readCloudWorkerJobs } from '@/lib/cloudBookings';
 import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
 import { RequestPhotos } from './RequestPhotos';
@@ -134,7 +136,7 @@ export function WorkerJobs() {
     <header className="border-b border-white/[0.07] bg-[#101426]/90">
       <div className="mx-auto flex min-h-[72px] max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/worker/dashboard" aria-label="FIXORA dashboard"><Logo size={42} /></Link>
-        <div className="flex items-center gap-2 sm:gap-4"><LanguageToggle /><Link href="/worker/dashboard" className="hidden min-h-10 items-center gap-2 rounded-xl px-3 text-xs font-semibold text-white/55 transition hover:bg-white/[0.06] hover:text-white sm:inline-flex">{language === 'ur' ? <ArrowLeft size={15} /> : <ArrowRight size={15} />}{copy.back}</Link></div>
+        <div className="flex items-center gap-2 sm:gap-4"><LanguageToggle /><HeaderLogout /><Link href="/worker/dashboard" className="hidden min-h-10 items-center gap-2 rounded-xl px-3 text-xs font-semibold text-white/55 transition hover:bg-white/[0.06] hover:text-white sm:inline-flex">{language === 'ur' ? <ArrowLeft size={15} /> : <ArrowRight size={15} />}{copy.back}</Link></div>
       </div>
     </header>
     <div className="mx-auto max-w-5xl px-4 pb-12 pt-6 sm:px-6 sm:pt-9">
@@ -171,6 +173,7 @@ export function WorkerJobs() {
                 {order.map((step, index) => <li key={step} className="min-w-0 text-center"><span className={`mx-auto mb-2 grid h-7 w-7 place-items-center rounded-full border text-[10px] ${index <= currentStep ? 'border-cyan/40 bg-cyan/10 text-cyan' : 'border-white/10 bg-white/[0.03] text-white/30'}`}>{index < currentStep ? <Check size={13} /> : index + 1}</span><span className={`block truncate text-[8px] leading-4 sm:text-[10px] ${index <= currentStep ? 'text-white/70' : 'text-white/30'}`}>{copy.steps[index]}</span></li>)}
               </ol>
               {job.status !== 'completed' && <button type="button" disabled={saving} onClick={() => advanceJob(job.id)} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue to-cyan px-4 text-xs font-bold text-white shadow-lg shadow-blue/10 transition hover:brightness-110 sm:w-auto sm:min-w-48"><Navigation size={15} />{copy.next[job.status]}<ArrowUpRight size={14} /></button>}
+              {supabaseAuthEnabled && job.status === 'completed' && <BookingPayment bookingId={job.id} worker />}
               {job.status === 'completed' && <div className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-emerald-200"><CheckCircle2 size={16} />{copy.completedStatus}</div>}
             </div>
           </article>;

@@ -1,8 +1,8 @@
 import { AdminDashboard } from '@/components/admin/AdminDashboard';
-import { redirect } from 'next/navigation';
+import { CloudAdminOverview } from '@/components/admin/CloudAdminOverview';
 import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
 
 export default function AdminDashboardPage() {
-  if (supabaseAuthEnabled) redirect('/admin/workers');
+  if (supabaseAuthEnabled) return <CloudAdminOverview />;
   return <AdminDashboard />;
 }

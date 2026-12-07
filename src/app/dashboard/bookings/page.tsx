@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useAuth } from '@/contexts/AuthProvider';
+import { BookingPayment } from '@/components/BookingPayment';
 import { readCloudBookings, readCloudBookingReviews, saveCloudBookingReview } from '@/lib/cloudBookings';
 import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
 import { useT } from '@/contexts/LanguageProvider';
@@ -194,6 +195,7 @@ export default function BookingsPage() {
         <div className="fx-booking-detail-main"><div className="fx-booking-detail-title"><h3>{ur ? trades.find((trade) => trade.id === booking.tradeId)?.labelUr : trades.find((trade) => trade.id === booking.tradeId)?.label}</h3><span aria-live="polite" className={'fx-status ' + booking.status}>{workerProgress ? progressLabels[workerProgress][language] : statusLabel(booking.status)}</span></div>
           <p>{localizedText(language, booking.description, booking.descriptionEn, 'Request details were submitted in Urdu.')}</p>
           <div className="fx-booking-detail-meta"><span><Clock size={14} />{booking.createdAt}</span><span>#{booking.id.toUpperCase()}</span><span>{booking.area}</span>{booking.workerId && <span>{ur ? 'کاریگر' : 'Professional'}: {selectedWorker ? localizedText(language, selectedWorker.name, selectedWorker.nameEn, 'Professional') : booking.workerId}</span>}</div>
+          {supabaseAuthEnabled && booking.status === 'completed' && <BookingPayment bookingId={booking.id} />}
           {review && <div className="fx-customer-review">
             <div className="fx-customer-review-rating" aria-label={ur ? String(review.rating) + ' میں سے 5 ستارے' : String(review.rating) + ' out of 5 stars'}>
               {Array.from({ length: 5 }, (_, index) => <Star key={index} size={14} fill={index < review.rating ? 'currentColor' : 'none'} />)}

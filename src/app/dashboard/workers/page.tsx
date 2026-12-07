@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
 import { useEffect, useState } from 'react';
 import { useT } from '@/contexts/LanguageProvider';
 import { getRankedWorkers } from '@/lib/api';
@@ -8,8 +10,26 @@ import { readLocalWorkerReviews } from '@/lib/bookingReviewData';
 import type { WorkerReview } from '@/lib/bookingReviewData';
 import { trades } from '@/lib/mockData';
 import type { Worker, TradeId } from '@/lib/types';
+import { readProfessionals } from '@/lib/workerDirectory';
 import { localizedText } from '@/lib/localization';
-import { Star, MapPin, BriefcaseBusiness, MessageCircle, CalendarCheck, Search, X } from 'lucide-react';
+import { Star, MapPin, BriefcaseBusiness, MessageCircle, CalendarCheck, Search, ShieldCheck, X } from 'lucide-react';
+
+const ali: Worker = {
+  id: 'ali-electrician',
+  name: 'علی',
+  nameEn: 'Ali',
+  tradeId: 'electrician',
+  status: 'approved',
+  rating: 5,
+  reviews: 1,
+  avatar: 'A',
+  bio: 'پنکھے کی مرمت',
+  bioEn: 'Fan repair',
+  phone: '',
+  whatsapp: '',
+  area: '',
+  experience: -1,
+};
 
 function ratingSummary(worker: Worker, reviews: WorkerReview[]) {
   const writtenReviews = reviews.filter((review) => review.workerId === worker.id);
@@ -41,11 +61,20 @@ export default function WorkersPage() {
       ? Promise.all(trades.map((item) => getRankedWorkers(item.id))).then((lists) => lists.flat())
       : getRankedWorkers(trade);
 
-    loadWorkers.then((list) => {
+    const liveWorkers = supabaseAuthEnabled ? readProfessionals().catch(() => null) : Promise.resolve(null);
+    void Promise.all([loadWorkers, liveWorkers]).then(([list, live]) => {
       if (!cancelled) {
         const savedReviews = readLocalWorkerReviews();
         setReviews(savedReviews);
-        setWorkers([...list].sort((a, b) => ratingSummary(b, savedReviews).score - ratingSummary(a, savedReviews).score));
+        const profiles: Worker[] = live ? live.filter(worker => trade === 'all' || worker.trade === trade).map(worker => ({
+          ...ali, id: 'cloud-' + worker.id, name: worker.name, nameEn: worker.name, tradeId: worker.trade,
+          avatar: worker.name.slice(0, 1).toUpperCase(), rating: worker.rating, reviews: worker.reviews,
+          whatsapp: worker.whatsapp ?? '', experience: worker.experience_years ?? -1,
+          bio: worker.name === 'Ali' && worker.trade === 'electrician' ? ali.bio : '',
+          bioEn: worker.name === 'Ali' && worker.trade === 'electrician' ? ali.bioEn : '',
+        })) : supabaseAuthEnabled && (trade === 'all' || trade === ali.tradeId) ? [ali] : [];
+        const directory = [...profiles, ...list];
+        setWorkers([...directory].sort((a, b) => ratingSummary(b, savedReviews).score - ratingSummary(a, savedReviews).score));
       }
     });
     return () => { cancelled = true; };
@@ -107,6 +136,7 @@ export default function WorkersPage() {
     <div className="fx-workers-grid">
       {filtered.map((worker) => {
         const summary = ratingSummary(worker, reviews);
+        const cloudWorker = worker.id === ali.id || worker.id.startsWith('cloud-');
         return <article className="fx-worker-card" key={worker.id}>
           <div className="fx-worker-top">
             <div className="fx-worker-avatar">{worker.avatar}</div>
@@ -123,14 +153,20 @@ export default function WorkersPage() {
           <span className="fx-worker-trade">{ur ? trades.find((item) => item.id === worker.tradeId)?.labelUr : trades.find((item) => item.id === worker.tradeId)?.label}</span>
           <p className="fx-worker-bio">{displayBio(worker)}</p>
           <div className="fx-worker-meta">
-            <span><BriefcaseBusiness size={15} />{worker.experience} {ur ? 'سال تجربہ' : 'years experience'}</span>
-            <span><MapPin size={15} />{worker.area}</span>
+            {cloudWorker && worker.experience < 0
+              ? <span><ShieldCheck size={15} />{ur ? 'منظور شدہ کاریگر' : 'Approved professional'}</span>
+              : <>
+                <span><BriefcaseBusiness size={15} />{worker.experience} {ur ? 'سال تجربہ' : 'years experience'}</span>
+                {worker.area && <span><MapPin size={15} />{worker.area}</span>}
+              </>}
           </div>
           <div className="fx-worker-card-actions">
-            <button type="button" className="fx-secondary-btn" onClick={() => setBooking(worker)}><CalendarCheck size={16} />{ur ? 'بک کریں' : 'Book'}</button>
-            <a className="fx-whatsapp-btn" href={'https://wa.me/92' + worker.whatsapp.replace(/^0/, '')} target="_blank" rel="noreferrer">
-              <MessageCircle size={16} />{ur ? 'واٹس ایپ' : 'WhatsApp'}
-            </a>
+            {cloudWorker
+              ? <Link href="/dashboard/request" className={worker.whatsapp ? 'fx-secondary-btn' : 'fx-secondary-btn col-span-2'}><CalendarCheck size={16} />{ur ? 'سروس کی درخواست' : 'Request a service'}</Link>
+              : <button type="button" className="fx-secondary-btn" onClick={() => setBooking(worker)}><CalendarCheck size={16} />{ur ? 'بک کریں' : 'Book'}</button>}
+            {worker.whatsapp && <a className="fx-whatsapp-btn" href={'https://wa.me/92' + worker.whatsapp.replace(/^0/, '')} target="_blank" rel="noreferrer">
+                  <MessageCircle size={16} />{ur ? 'واٹس ایپ' : 'WhatsApp'}
+                </a>}
           </div>
         </article>;
       })}
