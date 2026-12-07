@@ -3,7 +3,7 @@ import type { BookingStatus, ServiceRequest, TradeId } from './types';
 export const LOCAL_SERVICE_REQUESTS_KEY = 'fixora-local-requests';
 const LOCAL_PROFESSIONAL_BOOKINGS_KEY = 'fixora-local-bookings';
 
-export type LocalServiceRequest = ServiceRequest & { phone?: string };
+export type LocalServiceRequest = ServiceRequest & { phone?: string; photos?: string[] };
 
 const trades: TradeId[] = ['electrician', 'ac', 'plumber', 'carpenter'];
 const statuses: BookingStatus[] = ['requested', 'booked', 'completed', 'cancelled'];

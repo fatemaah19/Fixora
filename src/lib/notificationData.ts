@@ -4,7 +4,7 @@ export type NotificationRole = 'user' | 'worker';
 export type NotificationKind = 'booking' | 'job' | 'passport' | 'support' | 'review' | 'earnings' | 'profile';
 export type LocalNotification = {
   id: string; kind: NotificationKind; titleUr: string; titleEn: string;
-  messageUr: string; messageEn: string; minutesAgo: number; href: string; isRead: boolean;
+  messageUr: string; messageEn: string; minutesAgo?: number; href: string; isRead: boolean;
 };
 
 const fixtures: Record<NotificationRole, Omit<LocalNotification, 'isRead'>[]> = {
@@ -16,7 +16,7 @@ const fixtures: Record<NotificationRole, Omit<LocalNotification, 'isRead'>[]> = 
   ],
   worker: [
     { id: 'worker-nearby-request', kind: 'job', titleUr: 'قریب نئی درخواست موجود ہے', titleEn: 'A new request is nearby', messageUr: 'ملتان کینٹ میں اے سی سروس کی درخواست آئی ہے۔', messageEn: 'An AC service request is available in Multan Cantt.', minutesAgo: 8, href: '/worker/available' },
-    { id: 'worker-job-reminder', kind: 'booking', titleUr: 'اگلا کام آج دوپہر ہے', titleEn: 'Your next job is this afternoon', messageUr: 'ماڈل ٹاؤن میں پنکھا لگانے کا کام شیڈول میں شامل ہے۔', messageEn: 'Your fan installation in Model Town is on your schedule.', minutesAgo: 55, href: '/worker/schedule' },
+    { id: 'worker-job-reminder', kind: 'booking', titleUr: 'اگلا کام آج دوپہر ہے', titleEn: 'Your next job is this afternoon', messageUr: 'ماڈل ٹاؤن میں پنکھا لگانے کا کام شیڈول میں شامل ہے۔', messageEn: 'Your fan installation in Model Town is on your schedule.', minutesAgo: 55, href: '/worker/jobs' },
     { id: 'worker-customer-review', kind: 'review', titleUr: 'آپ کو نیا جائزہ ملا', titleEn: 'You received a new review', messageUr: 'ایک صارف نے آپ کی حالیہ سروس کو پانچ ستارے دیے ہیں۔', messageEn: 'A customer gave your recent service five stars.', minutesAgo: 220, href: '/worker/profile' },
     { id: 'worker-weekly-earnings', kind: 'earnings', titleUr: 'اس ہفتے کی آمدنی تیار ہے', titleEn: 'Your weekly earnings are ready', messageUr: 'اپنی ہفتہ وار آمدنی کا خلاصہ دیکھیں۔', messageEn: 'Check your weekly earnings summary.', minutesAgo: 1440, href: '/worker/earnings' },
   ],

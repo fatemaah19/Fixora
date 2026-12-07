@@ -9,5 +9,5 @@ const nastaliq = Noto_Nastaliq_Urdu({ subsets: ['arabic'], weight: ['400','700']
 const naskh = Noto_Naskh_Arabic({ subsets: ['arabic'], weight: ['400','500','600','700'], variable: '--font-naskh', display: 'swap' });
 export const metadata: Metadata = { title: 'Fixora | Home Services Multan', description: 'Trusted home services in Multan, Pakistan.' };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ur" dir="rtl" suppressHydrationWarning><body className={`${inter.variable} ${nastaliq.variable} ${naskh.variable}`}><LanguageProvider><AuthProvider>{children}</AuthProvider></LanguageProvider></body></html>;
+  return <html lang="ur" dir="rtl" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.theme=localStorage.getItem('fixora-theme')==='light'?'light':'dark'}catch{}" }} /></head><body className={`${inter.variable} ${nastaliq.variable} ${naskh.variable}`}><LanguageProvider><AuthProvider>{children}</AuthProvider></LanguageProvider></body></html>;
 }

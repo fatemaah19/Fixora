@@ -7,6 +7,8 @@ import { getComplaints } from '@/lib/api';
 import { customers } from '@/lib/mockData';
 import { localizedText } from '@/lib/localization';
 import { mergeLocalComplaints, saveLocalComplaint } from '@/lib/complaintData';
+import { readCloudComplaints, updateCloudComplaint } from '@/lib/cloudComplaints';
+import { supabaseAuthEnabled } from '@/lib/supabaseBrowser';
 import type { Complaint } from '@/lib/types';
 
 type Filter = 'all' | Complaint['status'];
@@ -20,13 +22,16 @@ export function AdminComplaints() {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     let current = true;
-    getComplaints()
+    (supabaseAuthEnabled ? readCloudComplaints() : getComplaints().then(mergeLocalComplaints))
       .then((items) => {
-        if (current) setComplaints(mergeLocalComplaints(items));
+        if (current) setComplaints(items);
       })
+      .catch(() => { if (current) setError(true); })
       .finally(() => {
         if (current) setLoading(false);
       });
@@ -36,7 +41,7 @@ export function AdminComplaints() {
   const copy = ur
     ? {
         eyebrow: 'ایڈمن پینل', title: 'کسٹمر کی شکایات', subtitle: 'شکایات دیکھیں، جواب بھیجیں اور حل ہونے پر نشان لگائیں۔',
-        search: 'شکایت یا بکنگ آئی ڈی تلاش کریں', all: 'تمام', open: 'زیرِ کارروائی', resolved: 'حل شدہ',
+        search: 'شکایات تلاش کریں', all: 'تمام', open: 'زیرِ کارروائی', resolved: 'حل شدہ',
         empty: 'اس فہرست میں کوئی شکایت نہیں۔', loading: 'شکایات لوڈ ہو رہی ہیں…', customer: 'صارف',
         booking: 'بکنگ', received: 'موصول ہوئی', reply: 'اپنا جواب لکھیں', saveReply: 'جواب محفوظ کریں',
         resolve: 'حل شدہ نشان لگائیں', reopen: 'دوبارہ کھولیں', replySaved: 'جواب محفوظ ہوگیا۔',
@@ -44,7 +49,7 @@ export function AdminComplaints() {
       }
     : {
         eyebrow: 'ADMIN PANEL', title: 'Customer complaints', subtitle: 'Review support tickets, send a reply, and mark issues resolved.',
-        search: 'Search complaint or booking ID', all: 'All', open: 'Open', resolved: 'Resolved',
+        search: 'Search complaints', all: 'All', open: 'Open', resolved: 'Resolved',
         empty: 'No complaints in this view.', loading: 'Loading complaints…', customer: 'Customer',
         booking: 'Booking', received: 'Received', reply: 'Write a reply', saveReply: 'Save reply',
         resolve: 'Mark resolved', reopen: 'Reopen complaint', replySaved: 'Reply saved.',
@@ -73,11 +78,24 @@ export function AdminComplaints() {
     })
     .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
 
-  function updateComplaint(complaint: Complaint, changes: Partial<Complaint>, noticeText: string) {
-    const updated = { ...complaint, ...changes };
-    saveLocalComplaint(updated);
-    setComplaints((items) => items.map((item) => item.id === updated.id ? updated : item));
-    setNotice(noticeText);
+  async function updateComplaint(complaint: Complaint, changes: Partial<Complaint>, noticeText: string) {
+    if (saving) return;
+    setSaving(true);
+    setError(false);
+    setNotice('');
+    try {
+      const next = { ...complaint, ...changes };
+      const updated = supabaseAuthEnabled
+        ? await updateCloudComplaint(complaint.id, { status: next.status, response: next.response })
+        : next;
+      if (!supabaseAuthEnabled) saveLocalComplaint(updated);
+      setComplaints(items => items.map(item => item.id === updated.id ? updated : item));
+      setNotice(noticeText);
+    } catch {
+      setError(true);
+    } finally {
+      setSaving(false);
+    }
   }
 
   const filters: Filter[] = ['open', 'resolved', 'all'];
@@ -96,6 +114,7 @@ export function AdminComplaints() {
       </div>
     </section>
 
+    {error && <p role="alert">{ur ? 'شکایات پر کارروائی نہیں ہو سکی۔' : 'Could not load or update complaints.'}</p>}
     {notice && <p role="status" aria-live="polite" className="rounded-xl border border-emerald-300/20 bg-emerald-300/[0.06] px-4 py-3 text-xs text-emerald-100">{notice}</p>}
 
     <section className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
