@@ -184,3 +184,2713 @@ select.form-input option { color: var(--fx-navy); background: var(--fx-white); }
   background-image: linear-gradient(120deg,#e6f0fd,#dfe9fa);
 }
 [data-theme="light"] :is(a.bg-blue,button.bg-blue,.fx-primary-btn):not(:disabled) { color: #fff; }
+/* FIXORA LIGHT MODE CONTRAST FIX V1 */
+
+/* Customer dashboard heading and service cards */
+:root[data-theme="light"] .fx-welcome {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .fx-welcome h1 {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .fx-service-card {
+  background: #ffffff;
+  border-color: #d0daea;
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-service-card h3 {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-service-card p {
+  color: #52627a;
+}
+
+:root[data-theme="light"] .fx-service-card:hover {
+  background: #eef5ff;
+  border-color: #1463ba;
+}
+
+:root[data-theme="light"] .fx-card-arrow {
+  color: #52627a;
+}
+
+/* Dashboard statistics */
+:root[data-theme="light"] .fx-stat-card {
+  background: #ffffff;
+  border-color: #d0daea;
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-stat-card span {
+  color: #52627a;
+}
+
+/* Customer dashboard headings */
+:root[data-theme="light"] .fx-section-head h2 {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-section-head p {
+  color: #52627a;
+}
+
+:root[data-theme="light"] .fx-text-link {
+  color: #075f92;
+}
+
+/* Customer dashboard panels */
+:root[data-theme="light"] .fx-panel:not(.fx-passport-promo) {
+  background: #ffffff;
+  border-color: #d0daea;
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-booking-info strong {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-booking-info span,
+:root[data-theme="light"] .fx-booking-info small {
+  color: #52627a;
+}
+
+
+/* FIXORA GLOBAL LIGHT TEXT CONTRAST V2 */
+
+/* Readable secondary text across light-theme pages */
+:root[data-theme="light"] [class*="text-white/"]:not(
+  .fx-welcome *,
+  .fx-passport-promo *,
+  .fx-primary-btn *,
+  [class*="bg-gradient-to-r"] *
+) {
+  color: #475569;
+}
+
+/* Main customer workspace */
+:root[data-theme="light"] .fx-dashboard {
+  color: #17233c;
+}
+
+/* Customer dashboard headings and descriptions */
+:root[data-theme="light"] .fx-section-head h2,
+:root[data-theme="light"] .fx-page-heading h1,
+:root[data-theme="light"] .fx-service-card h3,
+:root[data-theme="light"] .fx-worker-card h3,
+:root[data-theme="light"] .fx-booking-info strong,
+:root[data-theme="light"] .fx-support-info h2 {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-section-head p,
+:root[data-theme="light"] .fx-service-card p,
+:root[data-theme="light"] .fx-stat-card span,
+:root[data-theme="light"] .fx-worker-bio,
+:root[data-theme="light"] .fx-worker-meta,
+:root[data-theme="light"] .fx-booking-info span,
+:root[data-theme="light"] .fx-booking-info small,
+:root[data-theme="light"] .fx-booking-detail-meta,
+:root[data-theme="light"] .fx-page-heading p,
+:root[data-theme="light"] .fx-hint,
+:root[data-theme="light"] .fx-empty,
+:root[data-theme="light"] .fx-appliance-content > p,
+:root[data-theme="light"] .fx-history p,
+:root[data-theme="light"] .fx-support-contact span {
+  color: #475569;
+}
+
+/* Form labels and inputs */
+:root[data-theme="light"] .fx-label,
+:root[data-theme="light"] .fx-modal-form label,
+:root[data-theme="light"] .form-input {
+  color: #1e293b;
+}
+
+:root[data-theme="light"] .form-input::placeholder,
+:root[data-theme="light"] .fx-search input::placeholder {
+  color: #64748b;
+}
+
+/* Home Passport and repair history */
+:root[data-theme="light"] .fx-appliance-card,
+:root[data-theme="light"] .fx-passport-summary > div {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-appliance-content h3,
+:root[data-theme="light"] .fx-passport-summary strong {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-passport-summary span,
+:root[data-theme="light"] .fx-history strong {
+  color: #475569;
+}
+
+
+/* FIXORA LIGHT MODE READABILITY V3 */
+
+/* Normal text on light surfaces */
+:root[data-theme="light"] :is(
+  .fx-dashboard,
+  .fx-main,
+  .glass
+) {
+  --fx-readable-text: #17233c;
+  --fx-readable-secondary: #475569;
+}
+
+/* Fix pale Tailwind text on standard surfaces */
+:root[data-theme="light"] :is(
+  p, span, small, label, li, time, bdi, strong
+)[class*="text-white/"]:not(
+  .fx-welcome *,
+  .fx-passport-promo *,
+  button *,
+  a *,
+  [class*="bg-gradient"] *
+) {
+  color: #475569;
+}
+
+/* Fix explicitly white headings on light cards */
+:root[data-theme="light"] :is(
+  h1, h2, h3, h4
+)[class*="text-white"]:not(
+  .fx-welcome *,
+  .fx-passport-promo *,
+  [class*="bg-gradient"] *
+) {
+  color: #17233c;
+}
+
+/* Customer dashboard */
+:root[data-theme="light"] .fx-section-head p,
+:root[data-theme="light"] .fx-service-card p,
+:root[data-theme="light"] .fx-stat-card span,
+:root[data-theme="light"] .fx-booking-info span,
+:root[data-theme="light"] .fx-booking-info small,
+:root[data-theme="light"] .fx-worker-bio,
+:root[data-theme="light"] .fx-worker-meta,
+:root[data-theme="light"] .fx-booking-detail-meta,
+:root[data-theme="light"] .fx-page-heading p,
+:root[data-theme="light"] .fx-hint {
+  color: #475569;
+}
+
+/* Home Passport */
+:root[data-theme="light"] .fx-appliance-content > p,
+:root[data-theme="light"] .fx-history p,
+:root[data-theme="light"] .fx-history strong,
+:root[data-theme="light"] .fx-passport-summary span,
+:root[data-theme="light"] .fx-support-contact span {
+  color: #475569;
+}
+
+/* More readable links */
+:root[data-theme="light"] .fx-text-link,
+:root[data-theme="light"] .fx-worker-review-open {
+  color: #075f92;
+}
+
+/* Inputs and placeholders */
+:root[data-theme="light"] .fx-search input,
+:root[data-theme="light"] .form-input {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-search input::placeholder,
+:root[data-theme="light"] .form-input::placeholder {
+  color: #52627a;
+}
+
+/* Status text */
+:root[data-theme="light"] .fx-status.completed {
+  color: #086444;
+}
+
+:root[data-theme="light"] .fx-status.requested {
+  color: #895400;
+}
+
+:root[data-theme="light"] .fx-status.booked {
+  color: #075f92;
+}
+
+:root[data-theme="light"] .fx-status.cancelled {
+  color: #a62b20;
+}
+
+/* Preserve white text on dark hero banner */
+:root[data-theme="light"] .fx-welcome,
+:root[data-theme="light"] .fx-welcome h1 {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .fx-welcome p {
+  color: #e2e8f0;
+}
+
+/* Preserve primary buttons */
+:root[data-theme="light"] .fx-primary-btn,
+:root[data-theme="light"] .fx-primary-btn * {
+  color: #ffffff;
+}
+
+
+/* FIXORA BOOKING AND PROFESSIONAL CONTRAST V4 */
+
+/* Booking descriptions, dates and locations */
+:root[data-theme="light"] .fx-booking-detail {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-booking-detail-title h3,
+:root[data-theme="light"] .fx-booking-detail-main > p {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-booking-detail-meta,
+:root[data-theme="light"] .fx-booking-detail-meta span,
+:root[data-theme="light"] .fx-booking-detail-meta time {
+  color: #475569;
+}
+
+/* Customer reviews */
+:root[data-theme="light"] .fx-customer-review {
+  background: #f0f5ff;
+  border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .fx-customer-review p {
+  color: #334155;
+}
+
+:root[data-theme="light"] .fx-customer-review small,
+:root[data-theme="light"] .fx-customer-review-rating span {
+  color: #475569;
+}
+
+:root[data-theme="light"] .fx-customer-review-rating {
+  color: #895400;
+}
+
+/* Leave review button */
+:root[data-theme="light"] .fx-review-action {
+  color: #075f92;
+  background: #e4f1ff;
+  border-color: #8bbce5;
+}
+
+:root[data-theme="light"] .fx-review-action:hover {
+  background: #cfe6ff;
+}
+
+/* Professional cards */
+:root[data-theme="light"] .fx-worker-card {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-worker-card h3 {
+  color: #17233c;
+}
+
+/* Electrician, Plumber and other trade labels */
+:root[data-theme="light"] .fx-worker-trade {
+  color: #075185;
+  background: #dceeff;
+  border: 1px solid #a9cde9;
+  font-weight: 700;
+}
+
+:root[data-theme="light"] .fx-worker-bio,
+:root[data-theme="light"] .fx-worker-meta,
+:root[data-theme="light"] .fx-worker-rating small {
+  color: #475569;
+}
+
+/* Review details in professional profiles */
+:root[data-theme="light"] .fx-professional-review p {
+  color: #334155;
+}
+
+:root[data-theme="light"] .fx-professional-review time,
+:root[data-theme="light"] .fx-professional-reviews-note {
+  color: #475569;
+}
+
+/* Readable blue links */
+:root[data-theme="light"] .fx-worker-review-open {
+  color: #075f92;
+  font-weight: 600;
+}
+
+
+/* FIXORA ALL PROFESSIONAL TRADE LABELS V5 */
+
+/* Every trade badge in Find Professionals */
+:root[data-theme="light"] .fx-workers-grid .fx-worker-trade,
+:root[data-theme="light"] .fx-worker-card .fx-worker-trade {
+  color: #075185 !important;
+  background-color: #dceeff !important;
+  border: 1px solid #a9cde9 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+/* All labels, descriptions and metadata in professional cards */
+:root[data-theme="light"] .fx-workers-grid .fx-worker-card h3 {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-workers-grid .fx-worker-bio,
+:root[data-theme="light"] .fx-workers-grid .fx-worker-meta,
+:root[data-theme="light"] .fx-workers-grid .fx-worker-rating small {
+  color: #475569;
+}
+
+
+/* FIXORA SUPPORT LIGHT CONTRAST V6 */
+
+/* Support information card */
+:root[data-theme="light"] .fx-support-info {
+  background: #ffffff;
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-support-info h2,
+:root[data-theme="light"] .fx-support-contact strong {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-support-info > p,
+:root[data-theme="light"] .fx-support-contact span {
+  color: #475569;
+}
+
+/* Support request and phone support labels */
+:root[data-theme="light"] .fx-support-contact {
+  color: #075f92;
+}
+
+:root[data-theme="light"] .fx-support-contact div > strong {
+  color: #334155;
+  font-weight: 700;
+}
+
+/* Support history panel */
+:root[data-theme="light"] .fx-panel:has(#support-history-heading) {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #17233c;
+}
+
+/* Complaint text, dates and labels */
+:root[data-theme="light"] .fx-panel:has(#support-history-heading)
+  [class*="text-white/"] {
+  color: #475569;
+}
+
+/* Individual complaint cards */
+:root[data-theme="light"] .fx-panel:has(#support-history-heading)
+  [class*="bg-black/10"] {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+/* FIXORA reply box */
+:root[data-theme="light"] .fx-panel:has(#support-history-heading)
+  [class*="bg-cyan/"] {
+  background: #eaf4ff;
+  border-color: #b9d8ee;
+}
+
+/* Reply label */
+:root[data-theme="light"] .fx-panel:has(#support-history-heading)
+  strong.text-cyan {
+  color: #075185;
+}
+
+/* Support form input and placeholder */
+:root[data-theme="light"] .fx-support-form textarea {
+  background: #ffffff;
+  color: #17233c;
+  border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .fx-support-form textarea::placeholder {
+  color: #52627a;
+}
+
+/* Sidebar help description */
+:root[data-theme="light"] .fx-help-card {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .fx-help-card strong {
+  color: #17233c;
+}
+
+:root[data-theme="light"] .fx-help-card p {
+  color: #475569;
+}
+
+:root[data-theme="light"] .fx-help-card a {
+  color: #075f92;
+}
+
+
+/* FIXORA SUPPORT LABEL VISIBILITY FIX */
+:root[data-theme="light"] .fx-support-contact strong,
+:root[data-theme="light"] .fx-support-contact div > strong {
+    color: #17233c !important;
+    opacity: 1 !important;
+    font-weight: 700;
+}
+
+:root[data-theme="light"] .fx-support-contact span {
+    color: #475569 !important;
+    opacity: 1 !important;
+}
+
+
+/* FIXORA SERVICE CARDS BOLD TEXT V7 */
+
+/* All service category names */
+.fx-service-card h3 {
+    font-weight: 750;
+    font-size: 14px;
+}
+
+/* Service descriptions */
+.fx-service-card p {
+    font-weight: 500;
+    font-size: 11px;
+}
+
+/* Improve text visibility in Light Mode */
+:root[data-theme="light"] .fx-service-card h3 {
+    color: #17233c;
+    font-weight: 750;
+}
+
+:root[data-theme="light"] .fx-service-card p {
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Maintain appropriate size on mobile */
+@media (max-width: 560px) {
+    .fx-service-card h3 {
+        font-size: 12px;
+    }
+
+    .fx-service-card p {
+        font-size: 10px;
+    }
+}
+
+
+/* FIXORA UPLOAD FORM CONTRAST V8 */
+
+/* Photo upload area */
+:root[data-theme="light"] .fx-upload-box {
+    background: #edf4ff;
+    border: 1px dashed #8aaed4;
+    color: #075185;
+}
+
+/* Main upload instruction */
+:root[data-theme="light"] .fx-upload-box strong {
+    color: #17233c !important;
+    font-weight: 750;
+    font-size: 13px;
+    opacity: 1;
+}
+
+/* File size and format instructions */
+:root[data-theme="light"] .fx-upload-box span {
+    color: #475569 !important;
+    font-weight: 500;
+    opacity: 1;
+}
+
+/* Upload icon */
+:root[data-theme="light"] .fx-upload-box svg {
+    color: #075185;
+}
+
+/* Required fields note */
+:root[data-theme="light"] .fx-form-footer p {
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Submit request button text */
+:root[data-theme="light"] .fx-form-footer .fx-primary-btn {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Keep disabled buttons readable */
+:root[data-theme="light"] .fx-primary-btn:disabled {
+    color: #ffffff;
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+
+/* FIXORA BOOKING SERVICE TITLES V10 */
+
+/* Make all booking service names bold */
+.fx-booking-detail-title h3 {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* Readable titles in Light Mode */
+:root[data-theme="light"] .fx-booking-detail-title h3 {
+    color: #17233c;
+}
+
+/* Adjust font size for smaller screens */
+@media (max-width: 560px) {
+    .fx-booking-detail-title h3 {
+        font-size: 15px;
+    }
+}
+
+
+/* FIXORA SUPPORT FORM HEADING V11 */
+
+/* Submit a complaint heading */
+.fx-support-form h2 {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+/* Light Mode */
+:root[data-theme="light"] .fx-support-form h2 {
+    color: #17233c;
+}
+
+/* Dark Mode */
+:root[data-theme="dark"] .fx-support-form h2 {
+    color: #ffffff;
+}
+
+/* Complaint form field labels */
+.fx-support-form label {
+    font-weight: 600;
+}
+
+/* Mobile screens */
+@media (max-width: 560px) {
+    .fx-support-form h2 {
+        font-size: 18px;
+    }
+}
+
+
+/* FIXORA DASHBOARD STATS TYPOGRAPHY V12 */
+
+/* Active bookings, Completed services, Trusted service */
+.fx-stat-card span {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+/* Light Mode */
+:root[data-theme="light"] .fx-stat-card span {
+    color: #334155;
+}
+
+:root[data-theme="light"] .fx-stat-card strong {
+    color: #17233c;
+}
+
+/* Dark Mode */
+:root[data-theme="dark"] .fx-stat-card span {
+    color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .fx-stat-card strong {
+    color: #ffffff;
+}
+
+/* Smaller screens */
+@media (max-width: 560px) {
+    .fx-stat-card span {
+        font-size: 11px;
+    }
+
+}
+
+
+/* FIXORA STATS VALUES RESET V13 */
+
+/* Keep headings prominent */
+.fx-stat-card span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Restore original values styling */
+.fx-stat-card strong {
+    display: inline;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .fx-stat-card span {
+        font-size: 11px;
+    }
+
+    .fx-stat-card strong {
+        font-size: 15px;
+    }
+}
+
+
+/* FIXORA RECENT BOOKINGS CONTRAST V14 */
+
+/* Recent bookings heading */
+.fx-lower-grid .fx-section-head h2 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* Light Mode heading */
+:root[data-theme="light"] .fx-lower-grid .fx-section-head h2 {
+    color: #17233c;
+}
+
+/* Subtitle */
+:root[data-theme="light"] .fx-lower-grid .fx-section-head p {
+    color: #475569;
+    font-weight: 500;
+}
+
+/* Completed status — readable green */
+:root[data-theme="light"] .fx-lower-grid .fx-status.completed {
+    color: #086444;
+    background: #dcfce7;
+    font-weight: 700;
+    border: 1px solid #a7e4c0;
+}
+
+/* Other statuses */
+:root[data-theme="light"] .fx-lower-grid .fx-status.requested {
+    color: #92400e;
+    background: #fef3c7;
+    font-weight: 700;
+}
+
+:root[data-theme="light"] .fx-lower-grid .fx-status.booked {
+    color: #075185;
+    background: #dbeafe;
+    font-weight: 700;
+}
+
+:root[data-theme="light"] .fx-lower-grid .fx-status.cancelled {
+    color: #991b1b;
+    background: #fee2e2;
+    font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .fx-lower-grid .fx-section-head h2 {
+        font-size: 17px;
+    }
+}
+
+
+/* FIXORA COMPLETED STATUS FINAL FIX */
+:root[data-theme="light"] .fx-status.completed {
+    color: #166534 !important;
+    background-color: #dcfce7 !important;
+    font-weight: 700 !important;
+    font-size: 11px;
+    opacity: 1;
+}
+
+
+/* FIXORA REQUEST FORM HEADINGS V15 */
+
+/* Main page heading */
+.fx-form-wrap .fx-page-heading h1 {
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* Form section labels */
+.fx-form .fx-label {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* Service options */
+.fx-form .fx-trade-option strong {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Light Mode text */
+:root[data-theme="light"] .fx-form .fx-label,
+:root[data-theme="light"] .fx-form .fx-trade-option strong,
+:root[data-theme="light"] .fx-form-wrap .fx-page-heading h1 {
+    color: #17233c;
+}
+
+/* Dark Mode text */
+:root:not([data-theme="light"]) .fx-form .fx-label,
+:root:not([data-theme="light"]) .fx-form .fx-trade-option strong {
+    color: #ffffff;
+}
+
+/* Mobile screens */
+@media (max-width: 560px) {
+    .fx-form-wrap .fx-page-heading h1 {
+        font-size: 24px;
+    }
+
+    .fx-form .fx-label {
+        font-size: 13px;
+    }
+
+    .fx-form .fx-trade-option strong {
+        font-size: 12px;
+    }
+}
+
+
+/* FIXORA GLOBAL HEADING TYPOGRAPHY V16 */
+
+/* Page headings across customer, worker and admin */
+main h1,
+main h2,
+main h3,
+.fx-dashboard h1,
+.fx-dashboard h2,
+.fx-dashboard h3 {
+    font-weight: 750;
+}
+
+/* Main page titles */
+.fx-page-heading h1 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* Dashboard section headings */
+.fx-section-head h2 {
+    font-weight: 800;
+}
+
+/* Professional names */
+.fx-worker-card h3 {
+    font-weight: 800;
+}
+
+/* Booking service titles */
+.fx-booking-detail-title h3,
+.fx-booking-info strong {
+    font-weight: 800;
+}
+
+/* Home Passport names */
+.fx-appliance-content h3 {
+    font-weight: 800;
+}
+
+/* Support headings */
+.fx-support-form h2,
+.fx-support-info h2 {
+    font-weight: 800;
+}
+
+/* Main text headings in Light Mode */
+:root[data-theme="light"] .fx-page-heading h1,
+:root[data-theme="light"] .fx-section-head h2,
+:root[data-theme="light"] .fx-worker-card h3,
+:root[data-theme="light"] .fx-appliance-content h3,
+:root[data-theme="light"] .fx-booking-detail-title h3 {
+    color: #17233c;
+}
+
+/* Smaller screen adjustments */
+@media (max-width: 560px) {
+    .fx-page-heading h1 {
+        letter-spacing: normal;
+    }
+}
+
+
+/* FIXORA EYEBROW LABEL CONTRAST FIX */
+
+/* Small uppercase section labels */
+.fx-eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    opacity: 1;
+}
+
+/* Dark blue labels on light backgrounds */
+:root[data-theme="light"] .fx-eyebrow {
+    color: #075185;
+}
+
+/* Keep cyan labels on dark backgrounds */
+:root:not([data-theme="light"]) .fx-eyebrow {
+    color: #5dc8ff;
+}
+
+/* Preserve contrast inside dark hero banners */
+:root[data-theme="light"] .fx-welcome .fx-eyebrow {
+    color: #7dd3fc;
+}
+
+
+/* FIXORA ICON VISIBILITY V17 */
+
+/* Service category icons */
+.fx-service-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 2.5;
+}
+
+/* Other shared dashboard icons */
+.fx-stat-icon svg,
+.fx-booking-avatar svg,
+.fx-booking-detail-icon svg,
+.fx-support-big-icon svg,
+.fx-help-icon svg {
+    stroke-width: 2.4;
+}
+
+/* Stronger light mode service icons */
+:root[data-theme="light"] .fx-service-icon {
+    filter: saturate(1.25) contrast(1.2);
+}
+
+/* Improve light mode icon backgrounds */
+:root[data-theme="light"] .fx-stat-icon,
+:root[data-theme="light"] .fx-booking-avatar,
+:root[data-theme="light"] .fx-booking-detail-icon {
+    filter: saturate(1.2) contrast(1.1);
+}
+
+/* Mobile — maintain appropriate size */
+@media (max-width: 560px) {
+    .fx-service-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+}
+
+
+/* FIXORA SIDEBAR PROMINENCE V18 */
+
+/* Sidebar navigation labels */
+.fx-nav-link {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Sidebar navigation icons */
+.fx-nav-link svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 2.3;
+    flex-shrink: 0;
+}
+
+/* MAIN MENU heading */
+.fx-side-caption {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+/* Light mode menu text */
+:root[data-theme="light"] .fx-nav-link {
+    color: #17233c;
+}
+
+:root[data-theme="light"] .fx-side-caption {
+    color: #475569;
+}
+
+/* Active navigation item */
+.fx-nav-link.active {
+    font-weight: 800;
+}
+
+/* Dark mode readability */
+:root:not([data-theme="light"]) .fx-nav-link {
+    color: #cbd5e1;
+}
+
+:root:not([data-theme="light"]) .fx-nav-link.active {
+    color: #ffffff;
+}
+
+/* Responsive menu text */
+@media (max-width: 560px) {
+    .fx-nav-link {
+        font-size: 13px;
+    }
+
+    .fx-nav-link svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+
+/* FIXORA PASSPORT THEME CORRECTION */
+
+/* Light Mode */
+:root[data-theme="light"] .fx-appliance-card .fx-passport-readable {
+    color: #334155 !important;
+}
+
+:root[data-theme="light"] .fx-appliance-card .fx-passport-heading {
+    color: #17233c !important;
+}
+
+:root[data-theme="light"] .fx-appliance-card .fx-passport-date {
+    color: #075185 !important;
+}
+
+/* Dark Mode */
+:root:not([data-theme="light"]) .fx-appliance-card .fx-passport-readable {
+    color: #e2e8f0 !important;
+}
+
+:root:not([data-theme="light"]) .fx-appliance-card .fx-passport-heading {
+    color: #ffffff !important;
+}
+
+:root:not([data-theme="light"]) .fx-appliance-card .fx-passport-date {
+    color: #7dd3fc !important;
+}
+
+/* Make saved records easy to read */
+.fx-appliance-card .fx-passport-readable {
+    opacity: 1;
+    line-height: 1.7;
+}
+
+.fx-appliance-card .fx-passport-heading {
+    font-weight: 700;
+}
+
+/* Fix the date text including its child elements */
+.fx-appliance-card .fx-passport-date,
+.fx-appliance-card .fx-passport-date span,
+.fx-appliance-card .fx-passport-date time {
+    font-weight: 600;
+}
+
+
+/* FIXORA PASSPORT PROMO CONTRAST */
+:root[data-theme="light"] .fx-passport-promo {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .fx-passport-promo h2 {
+    color: #17233c;
+    font-weight: 800;
+}
+
+:root[data-theme="light"] .fx-passport-promo p {
+    color: #475569;
+    font-weight: 500;
+}
+
+:root[data-theme="light"] .fx-passport-head {
+    color: #075185;
+}
+
+/* FIXORA WORKER DASHBOARD THEME V1 — scoped to overview dashboard only */
+/* The dashboard retains its original jobs, ratings, payment and request logic. */
+.fx-worker-dashboard {
+  --fx-worker-paper: #ffffff;
+  --fx-worker-border: #d2ddec;
+  --fx-worker-ink: #17233c;
+  --fx-worker-muted: #475569;
+  --fx-worker-blue: #075f92;
+}
+.fx-worker-dashboard .fx-worker-header { z-index: 40; }
+.fx-worker-dashboard .fx-worker-header nav a { font-weight: 700; }
+.fx-worker-dashboard .fx-worker-header nav a[href="#overview"] {
+  color: #68c7ff;
+  border-bottom: 2px solid #2196ff;
+}
+.fx-worker-dashboard .fx-worker-hero {
+  background: linear-gradient(110deg,#24204a 0%,#24234f 45%,#162f58 100%);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 23px;
+  box-shadow: 0 12px 30px rgba(10,22,50,.08);
+}
+.fx-worker-dashboard .fx-worker-hero h1 {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+.fx-worker-dashboard .fx-worker-hero p { color: #e2e8f0; }
+.fx-worker-dashboard .fx-worker-hero .fx-worker-availability {
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.2);
+  color: #fff;
+}
+.fx-worker-dashboard .fx-worker-hero .fx-worker-availability:disabled { cursor: not-allowed; }
+.fx-worker-dashboard .fx-worker-stat-card,
+.fx-worker-dashboard .fx-worker-panel {
+  border-radius: 17px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.fx-worker-dashboard .fx-worker-stat-card strong { font-weight: 800; }
+.fx-worker-dashboard .fx-worker-panel h2,
+.fx-worker-dashboard .fx-worker-job-card h3,
+.fx-worker-dashboard .fx-worker-request-card h3 { font-weight: 800; }
+.fx-worker-dashboard .fx-worker-job-card,
+.fx-worker-dashboard .fx-worker-request-card { border-radius: 13px; }
+.fx-worker-dashboard .fx-worker-panel a[href^="/worker/"] { font-weight: 700; }
+
+:root[data-theme="light"] .fx-worker-dashboard {
+  color: var(--fx-worker-ink);
+  background: #f4f7fc;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-header {
+  background: rgba(255,255,255,.97);
+  border-color: var(--fx-worker-border);
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-header :is(span,button,a) {
+  color: var(--fx-worker-ink);
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-header nav a {
+  color: #334155;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-header nav a:hover {
+  color: #075f92;
+  background: #eef5ff;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-header nav a[href="#overview"] {
+  color: #075f92;
+  background: #e6f3ff;
+  border-bottom-color: #2196ff;
+  border-radius: 10px 10px 0 0;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-header a[aria-label="Notifications"],
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-header button[aria-label="Open navigation"],
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-header button[aria-label="Close navigation"] {
+  background: #f1f5fa;
+  border-color: var(--fx-worker-border);
+}
+/* Override the generic light-theme gradient swap; the hero should stay navy. */
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-hero {
+  background: linear-gradient(110deg,#24204a 0%,#24234f 45%,#162f58 100%);
+  background-image: linear-gradient(110deg,#24204a 0%,#24234f 45%,#162f58 100%);
+  color: #fff;
+  border-color: #344466;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-hero :is(h1,p) { color: #fff; }
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-hero p { color: #e2e8f0; }
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-hero .fx-worker-availability {
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.24);
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-hero .fx-worker-availability span { color: #fff; }
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-hero .fx-worker-availability span[class*="text-emerald"] { color: #86efac; }
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-hero .fx-worker-availability span[class*="text-white/50"] { color: #e2e8f0; }
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-stat-card,
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel {
+  background: var(--fx-worker-paper);
+  border-color: var(--fx-worker-border);
+  color: var(--fx-worker-ink);
+  box-shadow: 0 3px 12px rgba(29,54,89,.025);
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel h2,
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel h3,
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-stat-card strong {
+  color: var(--fx-worker-ink);
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-stat-card span[class*="text-white/"],
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel :is(p,span,dt,dd)[class*="text-white/"] {
+  color: var(--fx-worker-muted);
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel .fx-worker-job-card,
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel .fx-worker-request-card {
+  background: #f8fbff;
+  border: 1px solid #dce5f0;
+  color: var(--fx-worker-ink);
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-performance-card,
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel [class*="bg-white/5"] {
+  background: #f1f5fb;
+  color: var(--fx-worker-ink);
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel [class*="border-dashed"] {
+  background: #f8fbff;
+  border-color: #d2ddec;
+  color: #475569;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel a[href^="/worker/"] {
+  color: #075f92;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel [class*="text-emerald-200"] {
+  color: #086444;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel [class*="text-orange"] {
+  color: #9a4b00;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-panel button.bg-blue {
+  color: #fff;
+  background: #1463ba;
+}
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-footer { color: #64748b; border-color: #d2ddec; }
+:root:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-panel,
+:root:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-stat-card {
+  background: #191a30;
+  border-color: rgba(188,204,240,.12);
+}
+:root:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-job-card,
+:root:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-request-card {
+  background: #11182b;
+  border-color: rgba(188,204,240,.10);
+}
+:root:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-header nav a[href="#overview"] {
+  background: rgba(33,150,255,.13);
+  border-radius: 10px 10px 0 0;
+}
+@media (max-width: 767px) {
+  .fx-worker-dashboard .fx-worker-header nav a[href="#overview"] { border-bottom: 0; border-radius: 10px; }
+  .fx-worker-dashboard .fx-worker-hero { border-radius: 18px; }
+}
+/* END FIXORA WORKER DASHBOARD THEME V1 */
+
+
+/* FIXORA WORKER CUSTOMER-MATCH THEME V2 — scoped to worker overview */
+.fx-worker-dashboard { --worker-ink:#17233c; --worker-muted:#475569; --worker-border:#d0daea; }
+.fx-worker-dashboard .fx-worker-hero {
+  background:linear-gradient(110deg,#24204a 0%,#24234f 45%,#162f58 100%);
+  background-image:linear-gradient(110deg,#24204a 0%,#24234f 45%,#162f58 100%);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:23px;
+}
+.fx-worker-dashboard .fx-worker-hero h1 { color:#fff; font-weight:800; letter-spacing:-.025em; }
+.fx-worker-dashboard .fx-worker-hero p { color:#e2e8f0; }
+.fx-worker-dashboard .fx-worker-hero .fx-worker-availability { background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.23); }
+.fx-worker-dashboard .fx-worker-stat-card,
+.fx-worker-dashboard .fx-worker-panel { border-radius:17px; }
+.fx-worker-dashboard .fx-worker-panel h2,
+.fx-worker-dashboard .fx-worker-job-card h3,
+.fx-worker-dashboard .fx-worker-request-card h3 { font-weight:800; }
+.fx-worker-dashboard .fx-worker-stat-card strong { font-weight:800; }
+.fx-worker-dashboard .fx-worker-header nav a { font-weight:700; }
+
+html[data-theme="light"] .fx-worker-dashboard { color:#17233c; background-color:#f4f7fc; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-hero,
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-hero[class*="bg-gradient"] {
+  background:linear-gradient(110deg,#24204a 0%,#24234f 45%,#162f58 100%) !important;
+  background-image:linear-gradient(110deg,#24204a 0%,#24234f 45%,#162f58 100%) !important;
+  color:#fff !important;
+}
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-hero h1 { color:#fff !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-hero p { color:#e2e8f0 !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-hero > div > div > div:first-child { color:#7dd3fc !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-availability { background:rgba(255,255,255,.10) !important; border-color:rgba(255,255,255,.24) !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-availability > span > span:first-child { color:#d1fae5 !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-availability > span > span:nth-child(2) { color:#e2e8f0 !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-stat-card,
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-panel {
+  background:#fff !important;
+  background-image:none !important;
+  border:1px solid #d0daea !important;
+  color:#17233c !important;
+  box-shadow:0 3px 12px rgba(29,54,89,.025);
+}
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-stat-card strong,
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-panel h2,
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-panel h3,
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-performance-card dd { color:#17233c !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-stat-card span[class*="text-white/"],
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-panel :is(p,span,dt,dd,div)[class*="text-white/"] { color:#475569 !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-panel a[href^="/worker/"] { color:#075f92 !important; font-weight:700; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-job-card,
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-request-card { background:#f8fbff !important; border:1px solid #dce5f0 !important; color:#17233c !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-performance-card,
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-panel [class*="bg-white/5"] { background:#f1f5fb !important; color:#17233c; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-panel [class*="border-dashed"] { background:#f8fbff; border-color:#d0daea; color:#475569; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-panel .fx-worker-job-card [class*="text-emerald"],
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-panel .fx-worker-request-card [class*="text-emerald"] { color:#086444 !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-stat-card [class*="text-orange"] { color:#9a4b00; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-header { background:#fff !important; border-color:#d0daea; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-header nav a { color:#334155 !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-header nav a:hover { background:#eef5ff; color:#075f92 !important; }
+html[data-theme="light"] .fx-worker-dashboard .fx-worker-footer { color:#52627a; border-color:#d0daea; }
+
+html:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-stat-card,
+html:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-panel { background:#191a30; border-color:rgba(188,204,240,.14); }
+html:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-job-card,
+html:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-request-card { background:#11182b; border-color:rgba(188,204,240,.13); }
+html:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-panel :is(p,span,dt,dd)[class*="text-white/"] { color:#bfc9df; }
+@media(max-width:767px){ .fx-worker-dashboard .fx-worker-hero { border-radius:18px; } }
+/* END FIXORA WORKER CUSTOMER-MATCH THEME V2 */
+
+
+/* FIXORA WORKER STAT LABELS V3 */
+
+/* Worker dashboard statistics labels */
+.fx-worker-dashboard .fx-worker-stat-label {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0;
+    opacity: 1;
+}
+
+/* Light Mode */
+:root[data-theme="light"] .fx-worker-dashboard .fx-worker-stat-label {
+    color: #17233c;
+}
+
+/* Dark Mode */
+:root:not([data-theme="light"]) .fx-worker-dashboard .fx-worker-stat-label {
+    color: #f1f5f9;
+}
+
+
+/* FIXORA WORKER COMPLETE TYPOGRAPHY V4 */
+
+/* Main dashboard typography */
+.fx-worker-dashboard {
+    font-family: var(--font-inter), sans-serif;
+}
+
+/* Welcome heading */
+.fx-worker-dashboard .fx-worker-hero h1 {
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: #ffffff !important;
+}
+
+/* Welcome subtitle */
+.fx-worker-dashboard .fx-worker-hero p {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #e2e8f0 !important;
+}
+
+/* Welcome eyebrow heading */
+.fx-worker-dashboard .fx-worker-hero [class*="tracking"] {
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+/* All statistics labels */
+.fx-worker-dashboard .fx-worker-stat-card > div:first-child > span:first-child {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+    letter-spacing: 0;
+    opacity: 1 !important;
+}
+
+/* Statistics numerical values */
+.fx-worker-dashboard .fx-worker-stat-card strong {
+    font-size: 27px;
+    font-weight: 800 !important;
+    line-height: 1.3;
+}
+
+/* Small descriptions beneath statistics */
+.fx-worker-dashboard .fx-worker-stat-card > div:nth-child(2) > span {
+    font-size: 11px !important;
+    font-weight: 600;
+    line-height: 1.5;
+    opacity: 1;
+}
+
+/* All main section headings */
+.fx-worker-dashboard .fx-worker-panel h2 {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+}
+
+/* All section subheadings */
+.fx-worker-dashboard .fx-worker-panel h2 + p {
+    font-size: 12px !important;
+    font-weight: 600;
+    line-height: 1.6;
+    opacity: 1;
+}
+
+/* Job titles */
+.fx-worker-dashboard .fx-worker-job-card h3,
+.fx-worker-dashboard .fx-worker-request-card h3 {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+}
+
+/* Job location, time and customer details */
+.fx-worker-dashboard .fx-worker-job-card div[class*="text-white/"],
+.fx-worker-dashboard .fx-worker-request-card div[class*="text-white/"] {
+    font-size: 12px !important;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Earnings and performance labels */
+.fx-worker-dashboard #earnings :is(dt, p, span),
+.fx-worker-dashboard .fx-worker-performance-card dt {
+    line-height: 1.6;
+}
+
+/* Performance values */
+.fx-worker-dashboard .fx-worker-performance-card dd,
+.fx-worker-dashboard .fx-worker-performance-card strong {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* Navigation */
+.fx-worker-dashboard .fx-worker-header nav a {
+    font-size: 13px;
+    font-weight: 700 !important;
+}
+
+/* Links */
+.fx-worker-dashboard .fx-worker-panel a {
+    font-weight: 700;
+}
+
+/* LIGHT MODE */
+
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-stat-card > div:first-child > span:first-child {
+    color: #17233c !important;
+}
+
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-stat-card strong,
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-panel h2,
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-job-card h3,
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-request-card h3 {
+    color: #17233c !important;
+}
+
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-stat-card > div:nth-child(2) > span,
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-panel h2 + p,
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-job-card div[class*="text-white/"],
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-request-card div[class*="text-white/"],
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-performance-card dt {
+    color: #475569 !important;
+}
+
+/* DARK MODE */
+
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-stat-card > div:first-child > span:first-child {
+    color: #f1f5f9 !important;
+}
+
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-stat-card strong,
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-panel h2,
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-job-card h3,
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-request-card h3 {
+    color: #ffffff !important;
+}
+
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-stat-card > div:nth-child(2) > span,
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-panel h2 + p,
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-job-card div[class*="text-white/"],
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-request-card div[class*="text-white/"],
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-performance-card dt {
+    color: #cbd5e1 !important;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 560px) {
+
+    .fx-worker-dashboard .fx-worker-hero h1 {
+        font-size: 25px;
+    }
+
+    .fx-worker-dashboard .fx-worker-stat-card
+    > div:first-child > span:first-child {
+        font-size: 13px !important;
+    }
+
+    .fx-worker-dashboard .fx-worker-stat-card strong {
+        font-size: 23px;
+    }
+
+    .fx-worker-dashboard .fx-worker-panel h2 {
+        font-size: 18px !important;
+    }
+
+    .fx-worker-dashboard .fx-worker-job-card h3 {
+        font-size: 14px !important;
+    }
+}
+
+/* END FIXORA WORKER COMPLETE TYPOGRAPHY V4 */
+
+
+/* FIXORA WORKER ALL PAGES READABILITY V5 */
+
+/* Shared worker typography */
+.fx-worker-app {
+    font-family: var(--font-inter), sans-serif;
+}
+
+/* Main page headings */
+.fx-worker-app main h1 {
+    font-size: clamp(26px, 2.4vw, 32px);
+    font-weight: 800 !important;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+}
+
+/* Section headings */
+.fx-worker-app main h2 {
+    font-size: 19px;
+    font-weight: 800 !important;
+    line-height: 1.4;
+}
+
+/* Job titles and smaller headings */
+.fx-worker-app main h3 {
+    font-size: 15px;
+    font-weight: 800 !important;
+    line-height: 1.5;
+}
+
+/* General descriptive text */
+.fx-worker-app main :is(p, small, dt, dd, label, time) {
+    line-height: 1.65;
+}
+
+/* Make previously tiny labels readable */
+.fx-worker-app main :is(
+    span, p, small, time, dt, dd, label, a
+)[class*="text-[9px]"],
+.fx-worker-app main :is(
+    span, p, small, time, dt, dd, label, a
+)[class*="text-[10px]"],
+.fx-worker-app main :is(
+    span, p, small, time, dt, dd, label, a
+)[class*="text-[11px]"] {
+    font-size: 12px !important;
+    line-height: 1.55;
+}
+
+/* Dashboard statistics labels */
+.fx-worker-app .fx-worker-stat-card span {
+    font-size: 14px !important;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Dashboard statistics values */
+.fx-worker-app .fx-worker-stat-card strong {
+    font-size: 26px;
+    font-weight: 800 !important;
+}
+
+/* Section headings and job names */
+.fx-worker-app .fx-worker-panel h2,
+.fx-worker-app .fx-worker-job-card h3,
+.fx-worker-app .fx-worker-request-card h3 {
+    font-weight: 800 !important;
+}
+
+/* Main navigation */
+.fx-worker-app nav a {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Important values */
+.fx-worker-app main dd,
+.fx-worker-app main strong {
+    font-weight: 750;
+}
+
+/* Form labels */
+.fx-worker-app main label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Completed, paid and approved indicators */
+.fx-worker-app main :is(span, div, p)[class*="text-emerald"] {
+    font-size: 12px;
+    font-weight: 800;
+    opacity: 1;
+}
+
+/* Pending and warning indicators */
+.fx-worker-app main :is(span, div, p)[class*="text-amber"] {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 1;
+}
+
+/* Buttons and filters */
+.fx-worker-app main button {
+    font-weight: 700;
+}
+
+/* LIGHT MODE */
+
+:root[data-theme="light"] .fx-worker-app main h1,
+:root[data-theme="light"] .fx-worker-app main h2,
+:root[data-theme="light"] .fx-worker-app main h3 {
+    color: #17233c;
+}
+
+/* Preserve white headings inside dark hero banners */
+:root[data-theme="light"] .fx-worker-app .fx-worker-hero h1 {
+    color: #ffffff !important;
+}
+
+/* Customer Dashboard-style secondary text */
+:root[data-theme="light"] .fx-worker-app main
+:is(p, span, small, time, dt, label)[class*="text-white/"]:not(
+    .fx-worker-hero *,
+    [class*="bg-gradient"] *
+) {
+    color: #475569;
+    opacity: 1;
+}
+
+/* Dark, prominent stat labels */
+:root[data-theme="light"] .fx-worker-app
+.fx-worker-stat-card span {
+    color: #334155;
+}
+
+/* Prominent Completed status */
+:root[data-theme="light"] .fx-worker-app main
+:is(span, div, p)[class*="text-emerald"] {
+    color: #166534;
+}
+
+/* DARK MODE */
+
+:root:not([data-theme="light"]) .fx-worker-app main h1,
+:root:not([data-theme="light"]) .fx-worker-app main h2,
+:root:not([data-theme="light"]) .fx-worker-app main h3 {
+    color: #f8fafc;
+}
+
+:root:not([data-theme="light"]) .fx-worker-app main
+:is(p, span, small, time, dt, label)[class*="text-white/"] {
+    color: #cbd5e1;
+    opacity: 1;
+}
+
+:root:not([data-theme="light"]) .fx-worker-app
+.fx-worker-stat-card span {
+    color: #e2e8f0;
+}
+
+:root:not([data-theme="light"]) .fx-worker-app main
+:is(span, div, p)[class*="text-emerald"] {
+    color: #86efac;
+}
+
+/* Keep controls legible without changing functionality */
+.fx-worker-app main :is(input, select, textarea) {
+    font-size: 14px;
+}
+
+/* Responsive typography */
+@media (max-width: 560px) {
+    .fx-worker-app main h1 {
+        font-size: 25px;
+    }
+
+    .fx-worker-app main h2 {
+        font-size: 18px;
+    }
+
+    .fx-worker-app .fx-worker-stat-card strong {
+        font-size: 23px;
+    }
+
+    .fx-worker-app nav a {
+        font-size: 12px;
+    }
+}
+
+/* END FIXORA WORKER ALL PAGES READABILITY V5 */
+
+
+/* FIXORA WORKER PAYMENT STATUS AND ICONS V6 */
+
+/* Payment headings and values */
+.fx-worker-app main :is(p, span, dt, dd)
+[class*="payment"] {
+    font-weight: 800;
+}
+
+/* Make earnings text clearly readable */
+.fx-worker-app main .fx-worker-panel
+:is(p, span, dt, dd) {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Completed badges and success states */
+.fx-worker-app main :is(span, div, p)
+[class*="text-emerald"] {
+    font-size: 12px;
+    font-weight: 800;
+    opacity: 1;
+}
+
+/* Worker job status badges */
+.fx-worker-app main .fx-worker-job-card
+:is(span, small) {
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* Worker dashboard icons */
+.fx-worker-app main svg {
+    stroke-width: 2.4;
+}
+
+/* Statistics icons */
+.fx-worker-app .fx-worker-stat-card svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 2.5;
+}
+
+/* Job icons */
+.fx-worker-app .fx-worker-job-card svg {
+    stroke-width: 2.5;
+}
+
+/* Light Mode */
+:root[data-theme="light"] .fx-worker-app
+.fx-worker-panel :is(p, span, dt, dd) {
+    color: #334155;
+}
+
+:root[data-theme="light"] .fx-worker-app
+.fx-worker-job-card [class*="text-emerald"] {
+    color: #166534;
+}
+
+/* Dark Mode */
+:root:not([data-theme="light"]) .fx-worker-app
+.fx-worker-panel :is(p, span, dt, dd) {
+    color: #cbd5e1;
+}
+
+:root:not([data-theme="light"]) .fx-worker-app
+.fx-worker-job-card [class*="text-emerald"] {
+    color: #86efac;
+}
+
+/* END FIXORA WORKER PAYMENT STATUS AND ICONS V6 */
+
+
+/* FIXORA WORKER EARNINGS PERFORMANCE V7 */
+
+/* Earnings and performance headings */
+.fx-worker-dashboard #earnings h2,
+.fx-worker-dashboard .fx-worker-performance-card dt {
+    font-weight: 800;
+}
+
+/* Payment labels and values */
+.fx-worker-dashboard #earnings :is(dt, dd),
+.fx-worker-dashboard #earnings :is(p, span, strong) {
+    line-height: 1.5;
+}
+
+/* Payment totals layout — same style as performance tiles */
+.fx-worker-dashboard #earnings .fx-worker-payment-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fx-worker-dashboard #earnings .fx-worker-payment-tiles > *,
+.fx-worker-dashboard #earnings .fx-worker-payment-tiles > .grid > *,
+.fx-worker-dashboard #earnings .fx-worker-payment-tiles > dl > * {
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+/* Performance boxes */
+.fx-worker-dashboard .fx-worker-performance-card {
+    padding: 16px;
+    border-radius: 12px;
+}
+
+/* Completed and Your rating labels */
+.fx-worker-dashboard .fx-worker-performance-card dt {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+}
+
+/* Performance values */
+.fx-worker-dashboard .fx-worker-performance-card dd {
+    font-size: 20px;
+    font-weight: 800 !important;
+}
+
+/* Light Mode */
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-performance-card,
+:root[data-theme="light"] .fx-worker-dashboard
+#earnings .fx-worker-payment-tiles > * {
+    background: #f0f4fa;
+    border: 1px solid #e2e8f0;
+}
+
+:root[data-theme="light"] .fx-worker-dashboard
+.fx-worker-performance-card dt,
+:root[data-theme="light"] .fx-worker-dashboard
+#earnings :is(dt, label) {
+    color: #17233c;
+}
+
+/* Dark Mode */
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-performance-card,
+:root:not([data-theme="light"]) .fx-worker-dashboard
+#earnings .fx-worker-payment-tiles > * {
+    background: #20243b;
+    border: 1px solid #343b55;
+}
+
+:root:not([data-theme="light"]) .fx-worker-dashboard
+.fx-worker-performance-card dt,
+:root:not([data-theme="light"]) .fx-worker-dashboard
+#earnings :is(dt, label) {
+    color: #f1f5f9;
+}
+
+/* Mobile */
+@media (max-width: 380px) {
+    .fx-worker-dashboard #earnings .fx-worker-payment-tiles {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* END FIXORA WORKER EARNINGS PERFORMANCE V7 */
+
+
+/* FIXORA MATCHING PAYMENT TILES V8 */
+
+/* Earnings payment tiles - matching Performance */
+.fx-worker-dashboard #earnings > :last-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+/* Individual payment boxes */
+.fx-worker-dashboard #earnings > :last-child > * {
+    min-width: 0;
+    padding: 16px !important;
+    border-radius: 13px !important;
+    border: 1px solid transparent;
+}
+
+/* Prominent payment labels */
+.fx-worker-dashboard #earnings > :last-child > *
+:is(span, p, dt, label) {
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+    opacity: 1 !important;
+}
+
+/* Prominent payment amounts */
+.fx-worker-dashboard #earnings > :last-child > *
+:is(strong, dd, b) {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    line-height: 1.4;
+}
+
+/* Light Mode */
+:root[data-theme="light"]
+.fx-worker-dashboard #earnings > :last-child > * {
+    background: #f0f4fa !important;
+    border-color: #e2e8f0 !important;
+    color: #17233c !important;
+}
+
+:root[data-theme="light"]
+.fx-worker-dashboard #earnings > :last-child
+:is(span, p, dt, label, strong, dd) {
+    color: #17233c !important;
+}
+
+/* Dark Mode */
+:root:not([data-theme="light"])
+.fx-worker-dashboard #earnings > :last-child > * {
+    background: #20243b !important;
+    border-color: #343b55 !important;
+}
+
+:root:not([data-theme="light"])
+.fx-worker-dashboard #earnings > :last-child
+:is(span, p, dt, label, strong, dd) {
+    color: #f1f5f9 !important;
+}
+
+/* Mobile */
+@media (max-width: 380px) {
+    .fx-worker-dashboard #earnings > :last-child {
+        gap: 8px;
+    }
+
+    .fx-worker-dashboard #earnings > :last-child > * {
+        padding: 12px !important;
+    }
+}
+
+/* END FIXORA MATCHING PAYMENT TILES V8 */
+
+
+/* FIXORA WORKER READABILITY V9 */
+
+/* Consistent typography across all worker pages */
+.fx-worker-readable {
+    font-family: var(--font-inter), sans-serif;
+}
+
+/* Main headings */
+.fx-worker-readable h1 {
+    font-size: clamp(26px, 2.5vw, 32px);
+    font-weight: 800 !important;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+}
+
+/* Section headings */
+.fx-worker-readable h2 {
+    font-size: 20px;
+    font-weight: 800 !important;
+    line-height: 1.45;
+}
+
+/* Card headings and job titles */
+.fx-worker-readable h3 {
+    font-size: 16px;
+    font-weight: 800 !important;
+    line-height: 1.5;
+}
+
+/* Small descriptive text */
+.fx-worker-readable :is(p, small, time, dt, dd, label) {
+    line-height: 1.65;
+}
+
+/* Upgrade tiny text throughout all worker pages */
+.fx-worker-readable :is(
+    p, span, small, time, dt, dd, label, a, div
+)[class*="text-[9px]"],
+.fx-worker-readable :is(
+    p, span, small, time, dt, dd, label, a, div
+)[class*="text-[10px]"],
+.fx-worker-readable :is(
+    p, span, small, time, dt, dd, label, a, div
+)[class*="text-[11px]"] {
+    font-size: 12px !important;
+    line-height: 1.6;
+}
+
+/* Important card headings */
+.fx-worker-readable :is(
+    h2, h3, strong, dt
+) {
+    font-weight: 800;
+}
+
+/* Statistics and amounts */
+.fx-worker-readable dd,
+.fx-worker-readable [class*="text-2xl"],
+.fx-worker-readable [class*="text-3xl"] {
+    font-weight: 800;
+}
+
+/* Job status badges: Completed, Accepted, etc. */
+.fx-worker-readable :is(
+    span, div
+)[class*="rounded-full"][class*="text-"] {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+    opacity: 1;
+}
+
+/* Completed and success statuses */
+.fx-worker-readable :is(
+    span, div, p
+)[class*="text-emerald"] {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    opacity: 1;
+}
+
+/* Pending and warning statuses */
+.fx-worker-readable :is(
+    span, div, p
+)[class*="text-amber"] {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    opacity: 1;
+}
+
+/* On the way, In progress and action buttons */
+.fx-worker-readable button {
+    font-weight: 800;
+}
+
+.fx-worker-readable button[class*="text-xs"],
+.fx-worker-readable button[class*="text-[10px]"],
+.fx-worker-readable button[class*="text-[11px]"] {
+    font-size: 13px !important;
+}
+
+/* Prominent navigation labels */
+.fx-worker-readable nav a {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Icons */
+.fx-worker-readable svg {
+    stroke-width: 2.4;
+}
+
+.fx-worker-readable button svg,
+.fx-worker-readable a svg {
+    flex-shrink: 0;
+}
+
+/* LIGHT MODE */
+
+:root[data-theme="light"] .fx-worker-readable
+:is(h1, h2, h3, strong, dt) {
+    color: #17233c;
+}
+
+/* Preserve white text in navy hero */
+:root[data-theme="light"] .fx-worker-readable
+.fx-worker-hero :is(h1, h2, h3) {
+    color: #ffffff !important;
+}
+
+:root[data-theme="light"] .fx-worker-readable
+:is(p, span, small, time, label)[class*="text-white/"]:not(
+    .fx-worker-hero *,
+    [class*="bg-gradient"] *
+) {
+    color: #475569;
+    opacity: 1;
+}
+
+/* Light Mode completed status */
+:root[data-theme="light"] .fx-worker-readable
+:is(span, div, p)[class*="text-emerald"] {
+    color: #166534;
+}
+
+/* Light Mode in-progress status */
+:root[data-theme="light"] .fx-worker-readable
+:is(span, div, p)[class*="text-amber"] {
+    color: #92400e;
+}
+
+/* DARK MODE */
+
+:root:not([data-theme="light"]) .fx-worker-readable
+:is(h1, h2, h3, strong, dt) {
+    color: #f8fafc;
+}
+
+:root:not([data-theme="light"]) .fx-worker-readable
+:is(p, span, small, time, label)[class*="text-white/"] {
+    color: #cbd5e1;
+    opacity: 1;
+}
+
+:root:not([data-theme="light"]) .fx-worker-readable
+:is(span, div, p)[class*="text-emerald"] {
+    color: #86efac;
+}
+
+:root:not([data-theme="light"]) .fx-worker-readable
+:is(span, div, p)[class*="text-amber"] {
+    color: #fcd34d;
+}
+
+/* Urdu typography */
+.fx-worker-readable [lang="ur"],
+[lang="ur"] .fx-worker-readable {
+    line-height: 2;
+    letter-spacing: normal;
+}
+
+/* Mobile screens */
+@media (max-width: 560px) {
+    .fx-worker-readable h1 {
+        font-size: 25px;
+    }
+
+    .fx-worker-readable h2 {
+        font-size: 18px;
+    }
+
+    .fx-worker-readable h3 {
+        font-size: 15px;
+    }
+}
+
+/* END FIXORA WORKER READABILITY V9 */
+
+
+/* FIXORA AVAILABLE JOB FILTERS V10 */
+
+/* Main filter layout */
+.fx-worker-filter-tabs {
+    gap: 12px;
+    align-items: center;
+}
+
+/* All filter buttons */
+.fx-worker-filter-tabs button {
+    min-height: 43px;
+    padding: 11px 17px;
+    border-radius: 13px;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.35;
+    letter-spacing: 0;
+    opacity: 1 !important;
+    white-space: nowrap;
+    transition: background-color .2s, border-color .2s;
+}
+
+/* Light Mode */
+:root[data-theme="light"] .fx-worker-filter-tabs button {
+    background: #ffffff !important;
+    color: #17233c !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+:root[data-theme="light"] .fx-worker-filter-tabs button:hover {
+    background: #eef6ff !important;
+    border-color: #60a5fa !important;
+}
+
+/* Selected Light Mode */
+:root[data-theme="light"]
+.fx-worker-filter-tabs button[aria-pressed="true"] {
+    background: #dbeafe !important;
+    color: #075185 !important;
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 1px rgba(37,99,235,.12);
+}
+
+/* Dark Mode */
+:root:not([data-theme="light"]) .fx-worker-filter-tabs button {
+    background: #1b2038 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #38435e !important;
+}
+
+:root:not([data-theme="light"]) .fx-worker-filter-tabs button:hover {
+    background: #263452 !important;
+    border-color: #60a5fa !important;
+}
+
+/* Selected Dark Mode */
+:root:not([data-theme="light"])
+.fx-worker-filter-tabs button[aria-pressed="true"] {
+    background: #173d67 !important;
+    color: #e0f2fe !important;
+    border-color: #38bdf8 !important;
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .fx-worker-filter-tabs {
+        gap: 8px;
+    }
+
+    .fx-worker-filter-tabs button {
+        font-size: 13px !important;
+        min-height: 40px;
+        padding: 9px 13px;
+    }
+}
+
+/* END FIXORA AVAILABLE JOB FILTERS V10 */
+
+
+/* FIXORA WORKER EARNINGS CARDS V11 */
+
+.fx-worker-payment-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 14px;
+}
+
+.fx-worker-payment-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid;
+    border-radius: 13px;
+}
+
+.fx-worker-payment-card dt {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.fx-worker-payment-card dd {
+    margin: 0;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+    line-height: 1.3;
+}
+
+/* LIGHT MODE */
+:root[data-theme="light"] .fx-worker-payment-card {
+    background: #f0f4fa;
+    border-color: #e2e8f0;
+}
+
+:root[data-theme="light"] .fx-worker-payment-card dt,
+:root[data-theme="light"] .fx-worker-payment-card dd {
+    color: #17233c !important;
+}
+
+/* DARK MODE */
+:root:not([data-theme="light"]) .fx-worker-payment-card {
+    background: #20243b;
+    border-color: #343b55;
+}
+
+:root:not([data-theme="light"]) .fx-worker-payment-card dt {
+    color: #e2e8f0 !important;
+}
+
+:root:not([data-theme="light"]) .fx-worker-payment-card dd {
+    color: #ffffff !important;
+}
+
+/* Mobile */
+@media (max-width: 380px) {
+    .fx-worker-payment-card {
+        padding: 12px;
+    }
+
+    .fx-worker-payment-card dt {
+        font-size: 13px !important;
+    }
+
+    .fx-worker-payment-card dd {
+        font-size: 20px !important;
+    }
+}
+
+/* END FIXORA WORKER EARNINGS CARDS V11 */
+
+
+/* FIXORA EARNINGS PAGE CUSTOMER MATCH V12 */
+
+.fx-earnings-page {
+    min-height: 100vh;
+    padding: 28px 24px 70px;
+    font-family: var(--font-inter), sans-serif;
+}
+
+.fx-earnings-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Header */
+.fx-earnings-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.fx-earnings-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.fx-earnings-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Navy hero banner */
+.fx-earnings-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 35px 38px;
+    min-height: 210px;
+    border-radius: 22px;
+    background: linear-gradient(
+        110deg,
+        #24204a 0%,
+        #24234f 45%,
+        #162f58 100%
+    );
+    color: #ffffff;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.fx-earnings-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.fx-earnings-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+}
+
+.fx-earnings-hero h1 {
+    color: #ffffff !important;
+    font-size: 30px;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em;
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+.fx-earnings-hero p {
+    color: #e2e8f0 !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.fx-earnings-hero-icon {
+    flex-shrink: 0;
+    width: 92px;
+    height: 92px;
+    border-radius: 24px;
+    display: grid;
+    place-items: center;
+    background: rgba(33, 150, 255, 0.16);
+    border: 1px solid rgba(125, 211, 252, 0.3);
+    color: #7dd3fc;
+}
+
+.fx-earnings-hero-icon svg {
+    stroke-width: 2.4;
+}
+
+/* Main earnings panel */
+.fx-earnings-main-card {
+    padding: 27px;
+    border-radius: 19px;
+    border: 1px solid;
+}
+
+.fx-earnings-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.fx-earnings-section-head h2 {
+    font-size: 21px;
+    font-weight: 800 !important;
+    line-height: 1.4;
+    margin: 0 0 5px;
+}
+
+.fx-earnings-section-head p {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.fx-earnings-section-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #075f92;
+    background: #e0f7f6;
+}
+
+.fx-earnings-section-icon svg {
+    stroke-width: 2.5;
+}
+
+/* Payment cards: same design as dashboard performance */
+.fx-earnings-page .fx-worker-payment-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 0;
+}
+
+.fx-earnings-page .fx-worker-payment-card {
+    padding: 22px !important;
+    min-height: 130px;
+    border-radius: 14px;
+    border: 1px solid;
+}
+
+.fx-earnings-page .fx-worker-payment-card dt {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    margin-bottom: 13px;
+    line-height: 1.5;
+}
+
+.fx-earnings-page .fx-worker-payment-card dd {
+    margin: 0;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    line-height: 1.25;
+}
+
+/* Payment labels under tiles */
+.fx-earnings-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.fx-earnings-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fx-earnings-legend span:first-child svg {
+    color: #059669;
+}
+
+.fx-earnings-legend span:last-child svg {
+    color: #d97706;
+}
+
+/* View jobs button */
+.fx-earnings-bottom {
+    margin-top: 24px;
+}
+
+.fx-earnings-jobs-btn {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #1463ba;
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+.fx-earnings-jobs-btn:hover {
+    background: #075185;
+}
+
+/* LIGHT MODE */
+:root[data-theme="light"] .fx-earnings-page {
+    background: #f4f7fc;
+    color: #17233c;
+}
+
+:root[data-theme="light"] .fx-earnings-back {
+    color: #075185;
+}
+
+:root[data-theme="light"] .fx-earnings-main-card {
+    background: #ffffff;
+    border-color: #d0daea;
+}
+
+:root[data-theme="light"] .fx-earnings-section-head h2 {
+    color: #17233c;
+}
+
+:root[data-theme="light"] .fx-earnings-section-head p,
+:root[data-theme="light"] .fx-earnings-legend {
+    color: #475569;
+}
+
+:root[data-theme="light"] .fx-earnings-page .fx-worker-payment-card {
+    background: #f0f4fa !important;
+    border-color: #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .fx-earnings-page
+.fx-worker-payment-card :is(dt, dd) {
+    color: #17233c !important;
+}
+
+/* DARK MODE */
+:root:not([data-theme="light"]) .fx-earnings-page {
+    background: #101025;
+    color: #f8fafc;
+}
+
+:root:not([data-theme="light"]) .fx-earnings-back {
+    color: #7dd3fc;
+}
+
+:root:not([data-theme="light"]) .fx-earnings-main-card {
+    background: #191b32;
+    border-color: #343b55;
+}
+
+:root:not([data-theme="light"]) .fx-earnings-section-head h2 {
+    color: #ffffff;
+}
+
+:root:not([data-theme="light"]) .fx-earnings-section-head p,
+:root:not([data-theme="light"]) .fx-earnings-legend {
+    color: #cbd5e1;
+}
+
+:root:not([data-theme="light"]) .fx-earnings-page .fx-worker-payment-card {
+    background: #20243b !important;
+    border-color: #343b55 !important;
+}
+
+:root:not([data-theme="light"]) .fx-earnings-page
+.fx-worker-payment-card :is(dt, dd) {
+    color: #f8fafc !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .fx-earnings-page {
+        padding: 18px 14px 45px;
+    }
+
+    .fx-earnings-hero {
+        min-height: 180px;
+        padding: 24px;
+    }
+
+    .fx-earnings-hero h1 {
+        font-size: 25px;
+    }
+
+    .fx-earnings-hero-icon {
+        display: none;
+    }
+
+    .fx-earnings-main-card {
+        padding: 17px;
+    }
+
+    .fx-earnings-page .fx-worker-payment-card {
+        padding: 15px !important;
+        min-height: 105px;
+    }
+
+    .fx-earnings-page .fx-worker-payment-card dt {
+        font-size: 13px !important;
+    }
+
+    .fx-earnings-page .fx-worker-payment-card dd {
+        font-size: 25px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .fx-earnings-page .fx-worker-payment-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .fx-earnings-topbar {
+        flex-wrap: wrap;
+    }
+}
+
+/* END FIXORA EARNINGS PAGE CUSTOMER MATCH V12 */
+
+
+/* FIXORA WORKER HEADER NAVIGATION V13 */
+
+/* Worker dashboard title */
+.fx-worker-app header h1,
+.fx-worker-dashboard header h1,
+.fx-worker-readable header h1 {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+/* All worker navigation options */
+.fx-worker-app nav a,
+.fx-worker-dashboard nav a,
+.fx-worker-readable nav a {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+    opacity: 1 !important;
+}
+
+/* Navigation icons */
+.fx-worker-app nav a svg,
+.fx-worker-dashboard nav a svg,
+.fx-worker-readable nav a svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke-width: 2.5 !important;
+    flex-shrink: 0;
+}
+
+/* Light Mode */
+:root[data-theme="light"] .fx-worker-app nav a,
+:root[data-theme="light"] .fx-worker-dashboard nav a,
+:root[data-theme="light"] .fx-worker-readable nav a,
+:root[data-theme="light"] .fx-worker-app header h1,
+:root[data-theme="light"] .fx-worker-dashboard header h1 {
+    color: #17233c !important;
+}
+
+/* Dark Mode */
+:root:not([data-theme="light"]) .fx-worker-app nav a,
+:root:not([data-theme="light"]) .fx-worker-dashboard nav a,
+:root:not([data-theme="light"]) .fx-worker-readable nav a,
+:root:not([data-theme="light"]) .fx-worker-app header h1,
+:root:not([data-theme="light"]) .fx-worker-dashboard header h1 {
+    color: #f8fafc !important;
+}
+
+/* Keep selected navigation item highlighted */
+.fx-worker-app nav a[aria-current="page"],
+.fx-worker-dashboard nav a[aria-current="page"],
+.fx-worker-readable nav a[aria-current="page"] {
+    font-weight: 800 !important;
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .fx-worker-app nav a,
+    .fx-worker-dashboard nav a,
+    .fx-worker-readable nav a {
+        font-size: 13px !important;
+    }
+
+    .fx-worker-app nav a svg,
+    .fx-worker-dashboard nav a svg,
+    .fx-worker-readable nav a svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+}
+
+/* END FIXORA WORKER HEADER NAVIGATION V13 */
+

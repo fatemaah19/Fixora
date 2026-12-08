@@ -124,13 +124,20 @@ function PassportHistory({ customerId, applicantName }: { customerId?: string; a
     <div className="fx-appliance-grid">{items.map(item => <article className="fx-appliance-card" key={item.id}>
       <div className="fx-appliance-art"><ShieldCheck size={32} /></div>
       <div className="fx-appliance-content">
-        <h3>{item.applicant_name}</h3>
-        <p>{copy.checked_by} · {item.checked_by}</p>
+        <h3 className="!text-base !font-extrabold">{item.applicant_name}</h3>
+        <p className="!text-sm fx-passport-readable">
+          {copy.checked_by} · <strong className="font-bold">{item.checked_by}</strong>
+        </p>
         <div className="fx-history">
-          <strong>{copy.history}</strong>
-          <div className="fx-warranty-line"><CalendarClock size={15} /><span>{copy.work_date} · <time dateTime={item.work_date}>{item.work_date}</time></span></div>
-          <p>{item.service_provider}</p>
-          <p className="whitespace-pre-wrap break-words">{item.work_description}</p>
+          <strong className="!text-xs !font-bold fx-passport-heading">{copy.history}</strong>
+          <div className="fx-warranty-line fx-passport-date">
+            <CalendarClock size={16} />
+            <span className="!text-xs !font-semibold">
+              {copy.work_date} · <time dateTime={item.work_date}>{item.work_date}</time>
+            </span>
+          </div>
+          <p className="!text-sm !font-semibold fx-passport-readable">{item.service_provider}</p>
+          <p className="whitespace-pre-wrap break-words !text-sm fx-passport-readable">{item.work_description}</p>
         </div>
       </div>
     </article>)}</div>

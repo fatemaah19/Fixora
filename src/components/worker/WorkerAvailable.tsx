@@ -121,7 +121,7 @@ export function WorkerAvailable() {
 
   const selectedTradeName = (trade: WorkerTrade) => copy[trade];
 
-  return <main className="min-h-screen bg-[#0c1020] text-white">
+  return <main className="fx-worker-readable fx-worker-app min-h-screen bg-[#0c1020] text-white">
     <header className="border-b border-white/[0.07] bg-[#101426]/90">
       <div className="mx-auto flex min-h-[72px] max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/worker/dashboard" aria-label="FIXORA dashboard"><Logo size={42} /></Link>
@@ -133,7 +133,7 @@ export function WorkerAvailable() {
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><span className="mb-2 inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.16em] text-cyan"><Sparkles size={13} />FIXORA WORKSPACE</span><h1 className="text-2xl font-bold leading-relaxed sm:text-3xl">{copy.title}</h1><p className="mt-1 text-sm leading-7 text-white/50">{copy.subtitle}</p></div><div className="rounded-xl border border-white/[0.08] bg-white/[0.035] px-4 py-3"><strong className="text-lg">{requests?.length ?? '—'}</strong><span className="ms-2 text-[11px] text-white/45">{copy.open}</span></div></div>
 
       <label className="mb-4 flex min-h-12 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 text-white/40"><Search size={17} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} className="w-full bg-transparent text-xs text-white outline-none placeholder:text-white/35" /></label>
-      <div className="mb-5 flex gap-2 overflow-x-auto pb-1">{(['all', ...trades] as TradeFilter[]).map((value) => <button key={value} type="button" onClick={() => setFilter(value)} aria-pressed={filter === value} className={`min-h-10 shrink-0 rounded-xl border px-3 text-[10px] font-semibold transition ${filter === value ? 'border-cyan/30 bg-cyan/10 text-cyan' : 'border-white/[0.07] bg-white/[0.025] text-white/45 hover:border-white/20 hover:text-white'}`}>{value === 'all' ? copy.all : selectedTradeName(value)}</button>)}</div>
+      <div className="fx-worker-filter-tabs mb-5 flex gap-2 overflow-x-auto pb-1">{(['all', ...trades] as TradeFilter[]).map((value) => <button key={value} type="button" onClick={() => setFilter(value)} aria-pressed={filter === value} className={`min-h-10 shrink-0 rounded-xl border px-3 text-[10px] font-semibold transition ${filter === value ? 'border-cyan/30 bg-cyan/10 text-cyan' : 'border-white/[0.07] bg-white/[0.025] text-white/45 hover:border-white/20 hover:text-white'}`}>{value === 'all' ? copy.all : selectedTradeName(value)}</button>)}</div>
 
       {error && <p role="alert" className="mb-4 text-sm text-red-300">{language === 'ur' ? 'درخواست اپ ڈیٹ نہیں ہو سکی۔ صفحہ دوبارہ لوڈ کریں۔' : 'Could not load or update requests. Refresh to try again.'}</p>}
       {notice && <p role="status" className="mb-4 flex items-center gap-2 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.07] px-4 py-3 text-xs text-emerald-200"><BadgeCheck size={15} />{notice}</p>}

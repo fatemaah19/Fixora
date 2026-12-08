@@ -132,7 +132,7 @@ export function WorkerJobs() {
     completed: jobs?.filter((job) => job.status === 'completed').length ?? 0,
   };
 
-  return <main className="min-h-screen bg-[#0c1020] text-white">
+  return <main className="fx-worker-readable fx-worker-app min-h-screen bg-[#0c1020] text-white">
     <header className="border-b border-white/[0.07] bg-[#101426]/90">
       <div className="mx-auto flex min-h-[72px] max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/worker/dashboard" aria-label="FIXORA dashboard"><Logo size={42} /></Link>
