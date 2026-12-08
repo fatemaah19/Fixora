@@ -104,8 +104,14 @@ export function WorkerPaymentTotals() {
   }, []);
   if (totals === undefined) return <p>{ur ? 'آمدنی لوڈ ہو رہی ہے…' : 'Loading earnings…'}</p>;
   if (totals === null) return <p role="alert">{ur ? 'آمدنی دستیاب نہیں۔' : 'Earnings are unavailable.'}</p>;
-  return <dl className="grid grid-cols-2 gap-3">
-    <div><dt>{ur ? 'وصول شدہ' : 'Payments done'}</dt><dd className="font-bold">{totals.received}</dd></div>
-    <div><dt>{ur ? 'تصدیق باقی ہے' : 'Payments pending'}</dt><dd className="font-bold">{totals.pending}</dd></div>
+  return <dl className="fx-worker-payment-cards grid grid-cols-2 gap-3">
+    <div className="fx-worker-payment-card">
+      <dt>{ur ? 'وصول شدہ' : 'Payments done'}</dt>
+      <dd>{totals.received}</dd>
+    </div>
+    <div className="fx-worker-payment-card">
+      <dt>{ur ? 'تصدیق باقی ہے' : 'Payments pending'}</dt>
+      <dd>{totals.pending}</dd>
+    </div>
   </dl>;
 }
