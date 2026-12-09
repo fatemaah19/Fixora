@@ -1,12 +1,8 @@
 # FIXORA – Home Services Management Platform
 
-\<p align="center">
-&#x20; \<strong>Smart Home Services. Reliable Solutions.\</strong>
-\</p>
+Smart Home Services. Reliable Solutions
+ A digital platform designed to connect customers with trusted home service professionals through a simple, organized, and efficient system.
 
-\<p align="center">
-&#x20; A digital platform designed to connect customers with trusted home service professionals through a simple, organized, and efficient system.
-\</p>
 
 ---
 
